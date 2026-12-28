@@ -44,6 +44,7 @@ class Technology(Shape):
         "interfaces",
         "licence",
         "hosting",
+        "develop_from",
         "cost_model",
         "effort_to_run",
         "pro",
@@ -63,6 +64,7 @@ class Technology(Shape):
     interfaces: tuple[Text, ...] = ()
     licence: Text
     hosting: Annotated[tuple[Hosting, ...], Field(min_length=1)]
+    develop_from: tuple[Hosting, ...] = ()
     cost_model: Text = ""
     effort_to_run: Literal["low", "medium", "high"]
     pro: Text
@@ -125,7 +127,7 @@ class Catalog:
 
 @dataclass(frozen=True, order=True)
 class Problem:
-    """One mistake in the catalog: where it is and what is wrong."""
+    """One mistake in a file: where it is and what is wrong."""
 
     file: str
     field: str

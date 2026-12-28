@@ -7,6 +7,7 @@ provides: [runtime, model-access, agent-state, tracing]
 interfaces: [REST, Python, .NET]
 licence: commercial
 hosting: [cloud]
+develop_from: [laptop]
 cost_model: usage-based
 effort_to_run: low
 pro: Hosts LangGraph and Agent Framework code, and gives each hosted agent its own Entra identity
@@ -40,3 +41,7 @@ sources:
   accessed: '2026-12-28'
   shows:
     hosting: Is offered in Azure cloud regions
+- url: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent?view=foundry
+  accessed: '2026-12-28'
+  shows:
+    develop_from: An agent that uses a project and a model in Azure is tested locally before it is deployed

@@ -1,4 +1,4 @@
-"""Reads the catalog's files into one catalog object."""
+"""Reads YAML files into their shapes, and the catalog's files into one catalog object."""
 
 from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
@@ -29,7 +29,7 @@ _SHAPES: dict[str, TypeAdapter[Any]] = {
 
 
 class CatalogError(Exception):
-    """The files do not form a catalog; ``problems`` says why."""
+    """A file cannot be read into its shape, or breaks a rule; ``problems`` says why."""
 
     def __init__(self, problems: Iterable[Problem]) -> None:
         self.problems = sorted(problems)
@@ -63,20 +63,20 @@ def _shape_of(file: str) -> TypeAdapter[Any] | None:
 
 def _shape_problems(file: str, error: ValidationError) -> list[Problem]:
     """One problem for each part of a file that does not have its shape."""
-    return [
-        Problem(file, ".".join(map(str, part["loc"])) or "file", part["msg"])
-        for part in error.errors()
-    ]
+    problems = []
+    for part in error.errors():
+        field = ".".join(map(str, part["loc"])) or "file"
+        given = f", not {part['input']!r}" if part["type"] == "literal_error" else ""
+        problems.append(Problem(file, field, part["msg"] + given))
+    return problems
 
 
-def _read_entry(folder: Path, file: str) -> Any:
-    """The content of one file in its shape; raises CatalogError with its problems."""
-    shape = _shape_of(file)
-    if shape is None:
-        raise CatalogError([Problem(file, "file", "the format has no such place")])
+def read_file[T](path: Path, file: str, shape: TypeAdapter[T]) -> T:
+    """The content of one file in ``shape``; raises CatalogError with problems of ``file``."""
     try:
-        content = yaml.load((folder / file).read_bytes(), Loader=_Loader)
-        return shape.validate_python(content)
+        return shape.validate_python(yaml.load(path.read_bytes(), Loader=_Loader))
+    except OSError as error:
+        problems = [Problem(file, "file", f"cannot be read: {error.strerror}")]
     except _RepeatedKey as error:
         problems = [Problem(file, str(error), "the key appears twice")]
     except ValidationError as error:
@@ -85,6 +85,14 @@ def _read_entry(folder: Path, file: str) -> Any:
         reason = " ".join(str(error).split())
         problems = [Problem(file, "file", f"not valid YAML: {reason}")]
     raise CatalogError(problems)
+
+
+def _read_entry(folder: Path, file: str) -> Any:
+    """The content of one file of the catalog, in the shape that belongs to its place."""
+    shape = _shape_of(file)
+    if shape is None:
+        raise CatalogError([Problem(file, "file", "the format has no such place")])
+    return read_file(folder / file, file, shape)
 
 
 def read_catalog(folder: Path) -> Catalog:

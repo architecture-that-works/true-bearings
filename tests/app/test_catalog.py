@@ -118,6 +118,10 @@ BROKEN = {
         *(ANVIL, "'2026-01-31'", "2026-01-31"),
         *("sources.0.accessed", "valid string"),
     ),
+    "develop from no such place": (
+        *(ANVIL, "licence: MIT", "develop_from: [moon]\nlicence: MIT"),
+        *("develop_from.0", "or 'cloud', not 'moon'"),
+    ),
     "source without text": (
         ANVIL,
         "pro: Shown",
@@ -157,6 +161,10 @@ BROKEN = {
         "shaping",
         "twice",
     ),
+    "develop from where it runs": (
+        *(ANVIL, "licence: MIT", "develop_from: [laptop]\nlicence: MIT"),
+        *("develop_from", "'laptop' is also in hosting"),
+    ),
     # Map, providers, connections and names
     "not on the map": (MAP, ", heating]", "]", "level_3", "'heating' is on the map 0"),
     "on the map twice": (
@@ -184,6 +192,10 @@ BROKEN = {
     "optional field unsourced": (
         *(ANVIL, "licence: MIT", "cost_model: Free\nlicence: MIT"),
         *("cost_model", "no source shows"),
+    ),
+    "develop from unsourced": (
+        *(ANVIL, "licence: MIT", "develop_from: [cloud]\nlicence: MIT"),
+        *("develop_from", "no source shows"),
     ),
     "provided unsourced": (ANVIL, "    shaping: Shown\n", "", "provides", "no source"),
     "need unsourced": (ANVIL, "    heating: Shown\n", "", "needs", "no source"),
