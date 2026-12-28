@@ -11,10 +11,26 @@ are in `TEMPLATE.md` under the same headings.
 This project's own constraints. The inherited ones are in `TEMPLATE.md` § Architectural
 Constraints.
 
+- **Open, sourced facts only** — the repository holds only code and general facts, each fact with a source. Real use cases and generated architectures stay outside it.
+- **No personal judgement about a technology** — nowhere on GitHub: not in the repository, its documentation or test data, and not in issues, pull requests, comments or commit messages.
+- **Command output is never committed** — this covers everything the commands produce.
+- **Nothing for personal views** — no feature, field or file holds them.
+- **Same input, same answer** — the same input always gives the same answer.
+- **No model call in the code** — the application code never calls an AI model. The inherited Claude-first AI constraint covers the engine of the development stages, not the application.
+- **One purpose per module** — a module that needs a second purpose is split.
+- **Size limits** — at most 600 lines of our own code at the demo (the first version that answers the data science questions with a drawn document), at most 1,000 at the freeze of version 0.1, and never more lines of tests than of code. Every line of the project's own Python files counts, blank lines and comments included, with source and tests counted separately. Lines the template brought do not count; lines the project adds or rewrites do.
+
 ## Glossary
 
 | Term | Definition | Disambiguation |
 |------|------------|----------------|
+| **Capability** | Something an AI platform must be able to do, described in three levels from broad to specific. Only the lowest level is realized by a technology. | Not a technology: it says what is needed, not what provides it. |
+| **Technology** | A product, service or library that realizes one or more lowest-level capabilities. | Not a capability or a pattern. |
+| **Pattern** | A reusable, named way to combine capabilities to solve a recurring problem. | Not a design, which answers one use case. |
+| **Use case** | The user's description of what they need, including their priorities; the input of True Bearings. | Not a general fact, so a real one stays outside the repository. |
+| **Design** | The solution architecture True Bearings produces for one use case; its output. | Not a pattern, which is reusable. |
+| **Priority** | A quality that matters for the use case, such as cost, latency or data protection, which the user puts in order of importance and the design follows. | Not a rating of a technology, and not the priority of an issue on the board. |
+| **Source** | A public page that anyone can check and that supports a fact. | Not source code. |
 
 ## Bounded Contexts
 
@@ -36,6 +52,14 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 | tests | `tests/` | (cross-cutting) | `tests/README.md` — the map of the tests and how to run them; `tests/conftest.py` — shared pytest fixtures; `tests/app/` — the application in `src/` by what it does, counted by the `src/` coverage gate; the template's own test folders are mapped in `TEMPLATE.md` |
 | ADRs (this project) | `docs/adr/` | `docs/adr/` | ADR-000 is the blank form; this project's ADRs start at ADR-001 |
 | `<domain>` | `src/<domain>/` | declared on first feature | declared on first feature |
+
+**Planned modules.** These do not exist yet, so no path is given. Each gets its row in the table above in the change that adds it.
+
+- **catalog** — holds the general facts about capabilities, technologies and patterns, with their sources
+- **plan** — turns a use case into a design
+- **document** — writes a design as a drawn document
+- **map** — writes the capability map as one file
+- **command line** — the commands a person runs
 
 ## Issue-Type → Files Index
 
