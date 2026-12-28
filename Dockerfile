@@ -20,10 +20,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM python:3.14-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PORT=8000
-
-EXPOSE 8000
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
@@ -32,5 +29,6 @@ COPY --from=builder /app/.venv /app/.venv
 ENV PATH="/app/.venv/bin:$PATH"
 
 COPY src/ ./src/
+COPY catalog/ ./catalog/
 
 CMD ["python", "-m", "src.main"]

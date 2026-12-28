@@ -8,7 +8,7 @@ class Settings(BaseSettings):
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
-    port: int = 8000
+    catalog_dir: Path = Path(__file__).resolve().parents[1] / "catalog"
 
     # Logging
     log_profile: str = "TEST"  # PRD | TEST | DEBUG

@@ -47,8 +47,9 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 
 | Module | Path | Bounded Context | Purpose |
 |---|---|---|---|
-| main | `src/main.py` | `src/` | the sample HTTP server and its greeting |
+| main | `src/main.py` | `src/` | the `bearings` command line: arguments, output and exit codes |
 | config | `src/config.py` | `src/` | reads the settings from `.env` |
+| catalog | `src/catalog/` | `src/` | `src/catalog/model.py` — the shape of each kind of file, of the whole catalog and of a problem; `src/catalog/read.py` — reads the files into one catalog; `src/catalog/check.py` — the rules across the entries of a catalog |
 | utils | `src/utils/` | `src/utils/` | `m_*.py` modules — generic only |
 | catalog data | `catalog/` | `catalog/` | the facts as YAML; `catalog/README.md` — the format and the rules for sources |
 | tests | `tests/` | (cross-cutting) | `tests/README.md` — the map of the tests and how to run them; `tests/conftest.py` — shared pytest fixtures; `tests/app/` — the application in `src/` by what it does, counted by the `src/` coverage gate; the template's own test folders are mapped in `TEMPLATE.md` |
@@ -57,11 +58,9 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 
 **Planned modules.** These do not exist yet, so no path is given. Each gets its row in the table above in the change that adds it.
 
-- **catalog** — reads and checks the facts in `catalog/`
 - **plan** — turns a use case into a design
 - **document** — writes a design as a drawn document
 - **map** — writes the capability map as one file
-- **command line** — the commands a person runs
 
 ## Issue-Type → Files Index
 

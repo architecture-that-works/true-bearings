@@ -13,24 +13,25 @@ outside it.
 
 ## Run it
 
-The HTTP server below is the template's sample, not a True Bearings feature.
-
-Install the dependencies, run every test, then start the server:
+Install the dependencies, run every test, then check the catalog:
 
 ```bash
 uv sync
 pwsh -NoProfile -File .github/orchestrator/test.ps1
-uv run python -m src.main
+uv run bearings check
 ```
 
-With the server running, open `http://localhost:8000` (the project page) and
-`curl http://localhost:8000/healthz` (`ok`).
+`bearings check` prints the number of technologies, capabilities and patterns. When the catalog has a
+mistake, it prints one line per problem (the file, the field and what is wrong) and exits with 1.
+It reads [`catalog/`](catalog/README.md); set `CATALOG_DIR` in the environment or in `.env` to check
+another folder.
 
 ## How it works
 
 | Path | Holds |
 |---|---|
-| `src/` | Application code: `src/main.py` (the template's sample server), `src/config.py` (typed settings from `.env`), `src/utils/` (generic `m_*.py` modules) |
+| `src/` | Application code: `src/main.py` (the `bearings` command line), `src/catalog/` (reads and checks the catalog), `src/config.py` (typed settings from `.env`), `src/utils/` (generic `m_*.py` modules) |
+| [`catalog/`](catalog/README.md) | The facts: technologies, capabilities and patterns with their sources, and the format they follow |
 | [`tests/README.md`](tests/README.md) | The map of what is tested where and how |
 | [`docs/adr/`](docs/adr/ADR-000-template-architecture-decision.md) | This project's Architecture Decision Records — ADR-000 is the blank form; add ADR-001 onwards |
 | [`CONTEXT.md`](CONTEXT.md) | This project's own glossary, Module Map and constraints — what the project *is* |
@@ -44,5 +45,4 @@ it and take a newer template is in [the orchestrator guide](.github/orchestrator
 
 ## Status
 
-Just set up: no True Bearings feature exists yet. The sample server stays until the first feature
-replaces `HelloHandler` in `src/main.py`.
+The catalog and its check exist. True Bearings does not make a design yet.
