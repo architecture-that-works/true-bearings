@@ -19,7 +19,7 @@ One folder per kind of test. Each folder of the repository, and where it is test
 
 | Folder of the repository | Tested in | How |
 |---|---|---|
-| `src/` (`main.py`, `config.py`), `src/catalog/`, `src/utils/` | `tests/app/` | pytest, by what the code does: the command line checks this repository's catalog, and one table of broken examples on a small made-up catalog holds a row per kind of mistake. Counted by the 80% coverage gate for `src/` |
+| `src/` (`main.py`, `config.py`), `src/catalog/`, `src/plan/`, `src/utils/` | `tests/app/` | pytest, by what the code does: the command line checks this repository's catalog and answers the use cases in `docs/examples/`, and one table of broken examples on a small made-up catalog holds a row per kind of mistake. For `src/plan/`, one table on a made-up catalog holds a row per rule for choosing, ordering and assessing, and one a row per mistake in a use case. Counted by the 80% coverage gate for `src/` |
 | `docs/adr/`, `AGENTS.md`, `TEMPLATE.md`, `CONTEXT.md` and the other documents | `.github/checks/` | the checks job, not a test |
 | the PowerShell scripts as source: the Library/Runnable contract, the GraphQL budget, the engine boundary, the settings table | `.github/checks/` | the checks job, not a test |
 | the size of the Python code: a module under `src/`, and every function's complexity, arguments and statements | `.github/checks/`; the `[tool.ruff.lint]` section of `pyproject.toml` | the checks job and the lint job, not a test |

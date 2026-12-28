@@ -49,7 +49,8 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 |---|---|---|---|
 | main | `src/main.py` | `src/` | the `bearings` command line: arguments, output and exit codes |
 | config | `src/config.py` | `src/` | reads the settings from `.env` |
-| catalog | `src/catalog/` | `src/` | `src/catalog/model.py` — the shape of each kind of file, of the whole catalog and of a problem; `src/catalog/read.py` — reads the files into one catalog; `src/catalog/check.py` — the rules across the entries of a catalog |
+| catalog | `src/catalog/` | `src/` | `src/catalog/model.py` — the shape of each kind of file, of the whole catalog and of a problem; `src/catalog/read.py` — reads one YAML file into a shape, and all files into one catalog; `src/catalog/check.py` — the rules across the entries of a catalog |
+| plan | `src/plan/`, `docs/examples/` | `src/` | `src/plan/use_case.py` — the shape of a use case and the check of what it names; `src/plan/choose.py` — every design that fits, and why others do not; `src/plan/order.py` — which designs are shown, in which order, and what is equal; `src/plan/assess.py` — the optional capabilities and connections of a design; `src/plan/report.py` — the answer as plain text; `docs/examples/` — general example use cases |
 | utils | `src/utils/` | `src/utils/` | `m_*.py` modules — generic only |
 | catalog data | `catalog/` | `catalog/` | the facts as YAML; `catalog/README.md` — the format and the rules for sources |
 | tests | `tests/` | (cross-cutting) | `tests/README.md` — the map of the tests and how to run them; `tests/conftest.py` — shared pytest fixtures; `tests/app/` — the application in `src/` by what it does, counted by the `src/` coverage gate; the template's own test folders are mapped in `TEMPLATE.md` |
@@ -58,7 +59,6 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 
 **Planned modules.** These do not exist yet, so no path is given. Each gets its row in the table above in the change that adds it.
 
-- **plan** — turns a use case into a design
 - **document** — writes a design as a drawn document
 - **map** — writes the capability map as one file
 

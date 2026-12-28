@@ -25,6 +25,7 @@ def check_catalog(catalog: Catalog) -> list[Problem]:
     rules = (
         _unknown_ids,
         _wrong_file_names,
+        _repeated_places,
         _misplaced_capabilities,
         _repeated_connections,
         _repeated_names,
@@ -39,7 +40,8 @@ def _capability_ids(catalog: Catalog) -> set[str]:
     return {capability.id for capability in catalog.capabilities}
 
 
-def _technology_ids(catalog: Catalog) -> set[str]:
+def technology_ids(catalog: Catalog) -> set[str]:
+    """The id of every technology in the catalog."""
     return {technology.id for technology in catalog.technologies.values()}
 
 
@@ -57,7 +59,7 @@ def _blocks(catalog: Catalog) -> Iterator[tuple[str, str, Block, Pattern]]:
 
 def _unknown_ids(catalog: Catalog) -> Iterator[Problem]:
     capabilities = _capability_ids(catalog)
-    technologies = _technology_ids(catalog)
+    technologies = technology_ids(catalog)
     known = {
         "capability": capabilities,
         "technology": technologies,
@@ -90,6 +92,12 @@ def _wrong_file_names(catalog: Catalog) -> Iterator[Problem]:
     for file, entry in chain(catalog.technologies.items(), catalog.patterns.items()):
         if entry.id != PurePosixPath(file).stem:
             yield Problem(file, "id", f"'{entry.id}' is not the name of the file")
+
+
+def _repeated_places(catalog: Catalog) -> Iterator[Problem]:
+    for file, entry in catalog.technologies.items():
+        for place in set(entry.develop_from).intersection(entry.hosting):
+            yield Problem(file, "develop_from", f"'{place}' is also in hosting")
 
 
 def _misplaced_capabilities(catalog: Catalog) -> Iterator[Problem]:
@@ -164,7 +172,7 @@ def _missing_sources(catalog: Catalog) -> Iterator[Problem]:
 
 
 def _unknown_shows(catalog: Catalog) -> Iterator[Problem]:
-    ids = _capability_ids(catalog) | _technology_ids(catalog)
+    ids = _capability_ids(catalog) | technology_ids(catalog)
     entries: list[tuple[str, str, Technology | Capability | Pattern]] = [
         *((file, "sources", t) for file, t in catalog.technologies.items()),
         *((CAPABILITIES_FILE, f"{c.id}.sources", c) for c in catalog.capabilities),

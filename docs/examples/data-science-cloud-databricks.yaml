@@ -1,0 +1,5 @@
+question: How can I do data science in the cloud with Databricks and JupyterLab?
+kind: data-science
+runs_on: [cloud]
+have: [databricks]
+prefer: [jupyterlab]

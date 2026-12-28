@@ -7,6 +7,7 @@ provides: [reporting]
 works_with: [spark]
 licence: commercial
 hosting: [on-premises, cloud]
+develop_from: [laptop]
 cost_model: per user
 effort_to_run: low
 pro: Lets business users and report makers connect, visualise and share data
@@ -38,3 +39,7 @@ sources:
   accessed: '2026-12-28'
   shows:
     spark: Has a connector for Spark
+- url: https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started
+  accessed: '2026-12-28'
+  shows:
+    develop_from: Reports are built in Power BI Desktop, installed on your computer, and published to the online service

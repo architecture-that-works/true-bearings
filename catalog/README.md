@@ -46,6 +46,7 @@ The file name is the `id`.
 | `interfaces` | no | yes | Ways to use it, such as Python or REST |
 | `licence` | yes | yes | Name of the licence, or `commercial` |
 | `hosting` | yes | yes | One or more of `laptop`, `on-premises` and `cloud` |
+| `develop_from` | no | yes | The places, not in `hosting`, from which you can develop with it while the work runs in one of its `hosting` places. Same values as `hosting`. Left out means unknown. It never makes a technology fit |
 | `cost_model` | no | yes | How it is paid for |
 | `effort_to_run` | yes | yes | `low`, `medium` or `high`, by the rule below |
 | `pro`, `con` | yes | yes | One documented fact each that speaks for or against it |
