@@ -10,6 +10,7 @@ works_with: [dbt, delta-lake, dlt, entra-id, github-actions, iceberg, jupyterlab
 interfaces: [REST, SQL, Python, JDBC]
 licence: commercial
 hosting: [cloud]
+develop_from: [laptop]
 cost_model: usage-based
 effort_to_run: low
 pro: One platform for data, analytics and AI. Notebooks use the Jupyter format by default
@@ -122,3 +123,7 @@ sources:
   accessed: '2026-12-28'
   shows:
     pydantic-ai: Traces Pydantic AI agents with MLflow
+- url: https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-connect/
+  accessed: '2026-12-28'
+  shows:
+    develop_from: With Databricks Connect, general code runs locally and DataFrame operations run on Databricks compute
