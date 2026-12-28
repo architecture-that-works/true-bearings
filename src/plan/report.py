@@ -133,6 +133,10 @@ def report(
     names = {entry.id: entry.name for entry in catalog.capabilities}
     names |= {entry.id: entry.name for entry in catalog.technologies.values()}
     lines = [f"Question: {use_case.question}", f"Runs {_places(use_case.runs_on)}"]
+    if use_case.problem:
+        lines.append(f"Business problem: {use_case.problem}")
+    if use_case.assumptions:
+        lines += ["Assumptions:", *(f"  - {text}" for text in use_case.assumptions)]
     for technology in outcome.left_out:
         lines += ["", *_left_out(technology, use_case)]
     if not ranking.designs:
