@@ -5,8 +5,8 @@ Facts about technologies for data and AI solutions, and the patterns to combine 
 | File | What it holds |
 | --- | --- |
 | `technologies/<id>.yaml` | One technology: its facts, its connections and their sources |
-| `capabilities.yaml` | The capabilities that technologies provide, with all their details |
-| `map.yaml` | How the capabilities are grouped, in names only |
+| `capability-map.yaml` | The capability map: how the capabilities are grouped, in three levels |
+| `capabilities.yaml` | The capabilities of level 3, with all their details |
 | `patterns/<id>.yaml` | One shape of solution: its parts and how they connect |
 
 A field that is not described here is an error. So is a key that appears twice in the same place.
@@ -60,25 +60,36 @@ The file name is the `id`.
 - `medium`: one service to keep running.
 - `high`: several services, a cluster or a GPU.
 
-## Capabilities and the map
+## The capability map
 
-`capabilities.yaml` is a list and the lowest level of the map. Each capability has:
+The map has three levels, from broad to specific:
+
+| Level | What it is | Example | Where |
+| --- | --- | --- | --- |
+| 1 | A top capability | Development | `capability-map.yaml`, a name only |
+| 2 | A group within it | Agent development | `capability-map.yaml`, a name only |
+| 3 | A capability that technologies provide | Agent frameworks | `capabilities.yaml`, with all details |
+
+```yaml
+- level_1: Development
+  level_2:
+  - name: Agent development
+    level_3: [agent-framework, agent-state, retrieval]   # ids from capabilities.yaml
+```
+
+Every capability of level 3 is on the map exactly once. To rename or move something, change only this file. Nothing refers to the names in it. The grouping itself has no source: it is a choice.
+
+## Capabilities
+
+`capabilities.yaml` lists the capabilities of level 3. Each one has:
 
 - `id`: never changes. Technologies and patterns refer to it.
 - `name` and `description`: free to change. No two names in the capabilities and the map are the same.
-- `related`: optional. Ids of other capabilities that this one may also need. A group on the map shows those of all its capabilities.
+- `related`: optional. Ids of other capabilities that this one may also need. A level 2 group shows those of all its capabilities.
 - `sources`: show the capability itself, under its own id, and each related one.
 
 Every capability is provided by at least one technology.
 
-`map.yaml` has the two levels above:
-
-```yaml
-Development:                                                      # level 1
-  Agent development: [agent-framework, agent-state, retrieval]    # level 2: ids of capabilities
-```
-
-Every capability is on the map exactly once. To rename or move a group, or to move a capability, change only this file. Nothing refers to the names in it. The grouping itself has no source: it is a choice.
 
 ## Pattern
 

@@ -1,0 +1,62 @@
+# The capability map, in three levels. Level 3 holds ids from capabilities.yaml, where all details are.
+# To rename a level 1 or level 2, change its name here. To move something, move it here. Nothing else refers to these names.
+
+- level_1: Applications
+  level_2:
+  - name: User interfaces
+    level_3: [app]
+
+- level_1: Analytics
+  level_2:
+  - name: Data analysis
+    level_3: [notebook, reporting]
+
+- level_1: Development
+  level_2:
+  - name: Agent development
+    level_3: [agent-framework, agent-state, retrieval]
+  - name: Model development
+    level_3: [machine-learning, experiment-tracking]
+  - name: Software delivery
+    level_3: [delivery]
+
+- level_1: Model inference
+  level_2:
+  - name: Model serving
+    level_3: [model-access]
+
+- level_1: Data management
+  level_2:
+  - name: Data storage
+    level_3: [data-store, object-storage, lakehouse]
+  - name: Data processing
+    level_3: [transformation, dataframe]
+  - name: Data governance
+    level_3: [data-catalog, data-quality]
+
+- level_1: Integration
+  level_2:
+  - name: Connections
+    level_3: [ingestion, tools]
+
+- level_1: Orchestration
+  level_2:
+  - name: Workflow management
+    level_3: [orchestration]
+
+- level_1: Observability
+  level_2:
+  - name: Solution monitoring
+    level_3: [monitoring, tracing]
+
+- level_1: Security
+  level_2:
+  - name: Access management
+    level_3: [identity]
+
+- level_1: Infrastructure
+  level_2:
+  - name: Compute
+    level_3: [runtime]
+  - name: Networking
+    level_3: [ingress]

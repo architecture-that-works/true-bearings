@@ -1,6 +1,6 @@
-# The lowest level: everything a capability needs is here. Its place on the map is in map.yaml.
+# Level 3 of the capability map, with all details. Its place on the map is in capability-map.yaml.
 # id never changes, name can. Technologies and patterns refer to the id.
-# related: other capabilities that this one may also need. A group on the map shows those of all its capabilities.
+# related: other capabilities that this one may also need. A level 2 group shows those of all its capabilities.
 # shows: what the page says about this capability, or about a related one.
 
 - id: app
