@@ -68,7 +68,7 @@ The map has three levels, from broad to specific:
 | --- | --- | --- | --- |
 | 1 | A top capability | Development | `capability-map.yaml`, a name only |
 | 2 | A group within it | Agent development | `capability-map.yaml`, a name only |
-| 3 | A capability that technologies provide | Agent frameworks | `capabilities.yaml`, with all details |
+| 3 | A capability that technologies provide | Agent framework | `capabilities.yaml`, with all details |
 
 ```yaml
 - level_1: Development
@@ -89,7 +89,6 @@ Every capability of level 3 is on the map exactly once. To rename or move someth
 - `sources`: show the capability itself, under its own id, and each related one.
 
 Every capability is provided by at least one technology.
-
 
 ## Pattern
 
