@@ -1,0 +1,41 @@
+id: scikit-learn
+name: scikit-learn
+purpose: Classic machine learning in Python
+website: https://scikit-learn.org/
+docs: https://scikit-learn.org/stable/
+repository: https://github.com/scikit-learn/scikit-learn
+provides: [machine-learning]
+interfaces: [Python]
+licence: BSD-3-Clause
+hosting: [laptop, on-premises, cloud]
+cost_model: free
+effort_to_run: low
+pro: One consistent interface, with pipelines that tie the steps together
+con: Deep learning and reinforcement learning are out of scope
+search_terms: [sklearn, regression, classification, prediction]
+sources:
+- url: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is BSD-3-Clause
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/scikit-learn.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The whole library is open source; support is sold separately
+- url: https://scikit-learn.org/stable/faq.html
+  accessed: '2026-12-23'
+  shows:
+    purpose: One consistent interface for the basic tasks in machine learning
+    machine-learning: Machine learning for the basic tasks
+    con: Deep learning and reinforcement learning are out of scope
+    pro: One consistent interface, with pipelines that tie the steps together
+- url: https://github.com/scikit-learn/scikit-learn
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: A Python module, installed with pip or conda
+    licence: Distributed under the 3-Clause BSD licence
+    interfaces: A Python module
+- url: https://github.com/scikit-learn/scikit-learn/blob/main/pyproject.toml
+  accessed: '2026-12-28'
+  shows:
+    hosting: Supports Windows, macOS and Unix

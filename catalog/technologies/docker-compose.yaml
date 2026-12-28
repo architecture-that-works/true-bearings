@@ -1,0 +1,92 @@
+id: docker-compose
+name: Docker Compose
+purpose: Runs several services together on one machine
+website: https://www.docker.com/
+docs: https://docs.docker.com/compose/
+repository: https://github.com/docker/compose
+provides: [runtime]
+works_with: [fastapi, github-actions, grafana, keycloak, langfuse, mlflow, ollama, postgresql, qdrant, streamlit,
+  traefik, vllm, zitadel]
+interfaces: [YAML, command line]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: Defines all services in one file and starts them with one command
+con: Production use is described for a single server. Docker Desktop is paid for larger companies
+search_terms: [containers, single server]
+sources:
+- url: https://github.com/docker/compose/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://docs.srdphub.com/adr/0001-platform-architecture-and-distribution/
+  accessed: '2026-12-23'
+  shows:
+    postgresql: SRDP runs PostgreSQL on it
+    traefik: SRDP runs Traefik on it
+    zitadel: SRDP runs Zitadel on it
+    grafana: SRDP offers Grafana on it as an option
+- url: https://docs.docker.com/compose/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A tool for defining and running applications of several containers
+    runtime: 'Runtime: starts all services from one configuration file with one command'
+    interfaces: One YAML file and the docker compose command
+    hosting: Works in production, staging, development, testing and CI
+    pro: Services are defined in one YAML file and started with one command
+- url: https://github.com/docker/compose
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: A command line tool; one command starts the application
+- url: https://github.com/langfuse/langfuse/blob/main/docker-compose.yml
+  accessed: '2026-12-23'
+  shows:
+    langfuse: 'Langfuse: comes with a Docker Compose file'
+- url: https://fastapi.tiangolo.com/deployment/concepts/
+  accessed: '2026-12-23'
+  shows:
+    fastapi: 'FastAPI: names Docker Compose to keep it running'
+- url: https://qdrant.tech/documentation/guides/installation/
+  accessed: '2026-12-23'
+  shows:
+    qdrant: 'Qdrant: can run with Docker Compose, for testing'
+- url: https://github.com/traefik/traefik
+  accessed: '2026-12-23'
+  shows:
+    traefik: 'Traefik: works with Docker'
+- url: https://zitadel.com/docs/self-hosting/deploy/overview
+  accessed: '2026-12-23'
+  shows:
+    zitadel: 'Zitadel: can be deployed with Docker Compose'
+- url: https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md
+  accessed: '2026-12-28'
+  shows:
+    github-actions: The Ubuntu machines of GitHub Actions come with Docker Compose
+- url: https://github.com/keycloak/keycloak/blob/main/docs/guides/getting-started/getting-started-docker.adoc
+  accessed: '2026-12-28'
+  shows:
+    keycloak: 'Keycloak: has a guide for running it with Docker'
+- url: https://github.com/mlflow/mlflow/tree/master/docker-compose
+  accessed: '2026-12-28'
+  shows:
+    mlflow: 'MLflow: comes with a Docker Compose setup'
+- url: https://github.com/ollama/ollama/blob/main/docs/docker.mdx
+  accessed: '2026-12-28'
+  shows:
+    ollama: 'Ollama: has an official Docker image'
+- url: https://github.com/streamlit/docs/blob/main/content/deploy/tutorials/docker.md
+  accessed: '2026-12-28'
+  shows:
+    streamlit: 'Streamlit: has a guide for deploying with Docker'
+- url: https://github.com/vllm-project/vllm/blob/main/docs/deployment/docker.md
+  accessed: '2026-12-28'
+  shows:
+    vllm: 'vLLM: has an official Docker image'
+- url: https://docs.docker.com/compose/how-tos/production/
+  accessed: '2026-12-28'
+  shows:
+    con: The easiest way to deploy is on a single server
+- url: https://docs.docker.com/subscription/desktop-license/
+  accessed: '2026-12-28'
+  shows:
+    con: Docker Desktop is free for companies with fewer than 250 employees and less than $10 million revenue

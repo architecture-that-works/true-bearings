@@ -1,0 +1,46 @@
+id: keycloak
+name: Keycloak
+purpose: Login and roles, hosted by yourself
+website: https://www.keycloak.org/
+docs: https://www.keycloak.org/documentation
+repository: https://github.com/keycloak/keycloak
+provides: [identity]
+works_with: [kubernetes, postgresql, traefik]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: high
+pro: An incubating CNCF project
+con: In production you arrange TLS, a hostname, a proxy and a database yourself
+search_terms: [SSO, login, IAM]
+sources:
+- url: https://github.com/keycloak/keycloak/blob/main/LICENSE.txt
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://landscape.cncf.io/
+  accessed: '2026-12-23'
+  shows:
+    pro: An incubating CNCF project
+- url: https://github.com/keycloak/keycloak
+  accessed: '2026-12-23'
+  shows:
+    purpose: Open source identity and access management
+    identity: 'Identity: login, user management and authorisation'
+    hosting: Starts from a download or a Docker image
+- url: https://www.keycloak.org/server/configuration-production
+  accessed: '2026-12-23'
+  shows:
+    con: In production you arrange TLS, a hostname, a proxy and a database yourself
+- url: https://www.keycloak.org/server/db
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: Needs the Keycloak server and a separate database; the built-in one is not for production
+    postgresql: PostgreSQL is a supported database
+- url: https://github.com/keycloak/keycloak/blob/main/docs/guides/operator/installation.adoc
+  accessed: '2026-12-28'
+  shows:
+    kubernetes: Has an operator that installs it on Kubernetes
+- url: https://github.com/keycloak/keycloak/blob/main/docs/guides/server/reverseproxy.adoc
+  accessed: '2026-12-28'
+  shows:
+    traefik: The reverse proxy guide covers Traefik

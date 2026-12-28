@@ -1,0 +1,35 @@
+id: uv
+name: uv
+purpose: Sets up Python and its packages for a project
+website: https://docs.astral.sh/uv/
+docs: https://docs.astral.sh/uv/
+repository: https://github.com/astral-sh/uv
+provides: [runtime]
+interfaces: [command line]
+licence: MIT or Apache-2.0
+hosting: [laptop]
+effort_to_run: low
+pro: One tool instead of pip, virtualenv, pyenv and others
+con: OpenAI announced that it would acquire its maker, Astral
+search_terms: [python environment, laptop, local]
+sources:
+- url: https://github.com/astral-sh/uv/blob/main/LICENSE-MIT
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT, next to an Apache-2.0 text
+- url: https://openai.com/index/openai-to-acquire-astral/
+  accessed: '2026-12-23'
+  shows:
+    con: OpenAI announced that it would acquire Astral, the maker of uv
+- url: https://docs.astral.sh/uv/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A Python package and project manager
+    interfaces: A command line tool
+    hosting: Supports macOS, Linux and Windows
+- url: https://github.com/astral-sh/uv
+  accessed: '2026-12-23'
+  shows:
+    runtime: 'Runtime: installs Python and runs scripts and tools'
+    effort_to_run: A single command line tool
+    pro: One tool instead of pip, virtualenv, pyenv and others

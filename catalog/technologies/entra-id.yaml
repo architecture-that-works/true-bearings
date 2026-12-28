@@ -1,0 +1,51 @@
+id: entra-id
+name: Microsoft Entra ID
+purpose: Login and roles for a Microsoft organisation
+website: https://www.microsoft.com/security/business/identity-access/microsoft-entra-id
+docs: https://learn.microsoft.com/en-us/entra/identity/
+provides: [identity]
+works_with: [microsoft-agent-framework, microsoft-foundry, power-bi]
+interfaces: [OpenID Connect, SAML, REST]
+licence: commercial
+hosting: [cloud]
+cost_model: per user, with a free tier
+effort_to_run: low
+pro: Covers people and hosted agents. The free tier comes with Azure and Microsoft 365
+con: Offered only as a cloud service of Microsoft
+search_terms: [Azure AD, SSO, Microsoft login]
+sources:
+- url: https://learn.microsoft.com/azure/foundry/agents/overview
+  accessed: '2026-12-23'
+  shows:
+    pro: Covers agents as well as people
+    microsoft-foundry: 'Microsoft Foundry: each hosted agent gets its own Entra identity'
+- url: https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+  accessed: '2026-12-23'
+  shows:
+    purpose: A cloud-based identity and access management service
+    identity: 'Identity: authentication and policy for users, devices, apps and resources'
+    hosting: Cloud-based
+    effort_to_run: A cloud service that Microsoft runs
+    con: It is a cloud-based Microsoft service
+- url: https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols
+  accessed: '2026-12-23'
+  shows:
+    interfaces: Implements OAuth 2.0 and OpenID Connect; SAML is not named on this page
+- url: https://learn.microsoft.com/en-us/entra/fundamentals/licensing
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The free tier comes with Microsoft cloud subscriptions; P1 and P2 are paid licences
+    pro: The free tier is included with Azure and Microsoft 365
+    licence: Sold in a free tier and paid licences, P1 and P2
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-power-bi-security
+  accessed: '2026-12-23'
+  shows:
+    power-bi: 'Power BI: uses Entra ID to store and manage user identities'
+- url: https://learn.microsoft.com/en-us/agent-framework/agents/providers/microsoft-foundry
+  accessed: '2026-12-28'
+  shows:
+    microsoft-agent-framework: 'Microsoft Agent Framework: the examples sign in with the Azure Identity library'
+- url: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/README.md
+  accessed: '2026-12-28'
+  shows:
+    microsoft-agent-framework: The Azure Identity library signs in with Entra ID

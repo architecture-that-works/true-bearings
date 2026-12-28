@@ -1,0 +1,48 @@
+id: pandas
+name: pandas
+purpose: Works with tables in Python
+website: https://pandas.pydata.org/
+docs: https://pandas.pydata.org/docs/
+repository: https://github.com/pandas-dev/pandas
+provides: [dataframe]
+works_with: [scikit-learn, sqlite, streamlit]
+interfaces: [Python]
+licence: BSD-3-Clause
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: Reads and writes many formats, such as CSV, Excel, Parquet and SQL
+con: Works in memory, so data larger than memory needs another approach
+search_terms: [data frame, python tables]
+sources:
+- url: https://github.com/pandas-dev/pandas/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is BSD-3-Clause
+- url: https://github.com/pandas-dev/pandas
+  accessed: '2026-12-23'
+  shows:
+    purpose: A Python library for structured data, such as tables and time series
+    dataframe: Works with tables in Python
+    interfaces: A Python library
+    effort_to_run: A Python package, installed with pip or conda
+- url: https://pandas.pydata.org/docs/user_guide/scale.html
+  accessed: '2026-12-23'
+  shows:
+    con: Works in memory, so even data that fills a good part of memory becomes hard to handle
+- url: https://github.com/streamlit/streamlit/blob/develop/lib/streamlit/elements/arrow.py
+  accessed: '2026-12-23'
+  shows:
+    streamlit: 'Streamlit: shows pandas dataframes'
+- url: https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/df_output_transform.rst
+  accessed: '2026-12-23'
+  shows:
+    scikit-learn: 'scikit-learn: can return its results as pandas dataframes'
+- url: https://github.com/pandas-dev/pandas/blob/main/doc/source/getting_started/install.rst
+  accessed: '2026-12-28'
+  shows:
+    hosting: Is installed as a package with pip or conda
+- url: https://github.com/pandas-dev/pandas/blob/main/doc/source/user_guide/io.rst
+  accessed: '2026-12-28'
+  shows:
+    sqlite: Reads from and writes to SQLite
+    pro: Has readers and writers for formats such as CSV, Excel, Parquet and SQL

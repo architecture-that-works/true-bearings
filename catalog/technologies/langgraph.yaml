@@ -1,0 +1,78 @@
+id: langgraph
+name: LangGraph
+purpose: Builds agents as a graph of steps
+website: https://www.langchain.com/langgraph
+docs: https://docs.langchain.com/oss/python/langgraph/overview
+repository: https://github.com/langchain-ai/langgraph
+provides: [agent-framework]
+works_with: [mcp, microsoft-foundry, mlflow, ollama, opentelemetry, postgresql, qdrant, sqlite, streamlit, vllm]
+interfaces: [Python, JavaScript]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+cost_model: free core, with a paid server
+effort_to_run: low
+pro: Saves its state, so an agent can resume where it stopped
+con: Hosting its Agent Server yourself needs a licence key
+search_terms: [LangChain, agent orchestration, workflow]
+sources:
+- url: https://github.com/langchain-ai/langgraph/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/langgraph.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The core is MIT licensed; self-hosting the Agent Server needs a licence key
+    con: Self-hosting the Agent Server needs a licence key
+- url: https://docs.langchain.com/oss/python/langgraph/checkpointers
+  accessed: '2026-12-23'
+  shows:
+    pro: Saves state, so an agent can resume where it stopped
+    sqlite: Has a checkpointer for SQLite, for experiments and local work
+    postgresql: Has a checkpointer for PostgreSQL, for production
+- url: https://docs.langchain.com/oss/python/langgraph/overview
+  accessed: '2026-12-23'
+  shows:
+    purpose: A low-level framework and runtime for long-running, stateful agents
+    agent-framework: An agent framework that does not hide prompts or architecture
+    effort_to_run: A Python package that can be used on its own
+- url: https://github.com/langchain-ai/langgraph
+  accessed: '2026-12-23'
+  shows:
+    interfaces: A Python library, with an equivalent for JavaScript and TypeScript
+- url: https://mlflow.org/docs/latest/genai/tracing/integrations/
+  accessed: '2026-12-23'
+  shows:
+    mlflow: 'MLflow: traces LangGraph'
+- url: https://docs.langchain.com/oss/python/langchain/mcp
+  accessed: '2026-12-23'
+  shows:
+    mcp: LangChain agents call tools on MCP servers, and LangGraph works with any LangChain product
+- url: https://docs.langchain.com/oss/python/integrations/chat/ollama
+  accessed: '2026-12-23'
+  shows:
+    ollama: LangChain integrates Ollama models, and LangGraph works with any LangChain product
+- url: https://docs.langchain.com/oss/python/integrations/chat/vllm
+  accessed: '2026-12-23'
+  shows:
+    vllm: LangChain integrates vLLM as an OpenAI-compatible server, and LangGraph works with any LangChain product
+- url: https://docs.langchain.com/oss/python/integrations/vectorstores/qdrant
+  accessed: '2026-12-23'
+  shows:
+    qdrant: LangChain integrates the Qdrant vector store, and LangGraph works with any LangChain product
+- url: https://learn.microsoft.com/azure/foundry/agents/overview
+  accessed: '2026-12-23'
+  shows:
+    microsoft-foundry: 'Microsoft Foundry: hosts agents built with LangGraph'
+- url: https://github.com/langchain-ai/docs/blob/main/src/langsmith/deploy-standalone-server.mdx
+  accessed: '2026-12-28'
+  shows:
+    hosting: The Agent Server runs in Docker, on a virtual machine or on Kubernetes
+- url: https://github.com/langchain-ai/docs/blob/main/src/langsmith/trace-with-opentelemetry.mdx
+  accessed: '2026-12-28'
+  shows:
+    opentelemetry: Can send OpenTelemetry data through its LangSmith integration
+- url: https://github.com/langchain-ai/docs/blob/main/src/langsmith/managed-agents-custom-frontend.mdx
+  accessed: '2026-12-28'
+  shows:
+    streamlit: A guide shows a Streamlit chat that uses the LangGraph SDK

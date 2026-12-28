@@ -1,0 +1,42 @@
+id: github-actions
+name: GitHub Actions
+purpose: Tests and deploys on every change
+website: https://github.com/features/actions
+docs: https://docs.github.com/en/actions
+provides: [delivery]
+works_with: [microsoft-foundry]
+interfaces: [YAML]
+licence: commercial
+hosting: [cloud]
+cost_model: usage-based, with a free tier
+effort_to_run: low
+pro: Workflows live in the repository and start on its events
+con: Usage limits apply, such as a maximum run time
+search_terms: [CI/CD, pipeline, continuous integration]
+sources:
+- url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  accessed: '2026-12-23'
+  shows:
+    purpose: A platform to automate builds, tests and deployments
+    delivery: 'Delivery: continuous integration and continuous delivery'
+    interfaces: Workflows are YAML files in the repository
+    hosting: Runs on machines hosted by GitHub, or on your own runners
+    effort_to_run: GitHub supplies the machines; your own runners are optional
+    pro: Workflows live in the repository and start on its events
+- url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Free for public repositories and own runners; otherwise billed by processing time beyond the included
+      amount
+- url: https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action
+  accessed: '2026-12-23'
+  shows:
+    microsoft-foundry: A GitHub Action evaluates Foundry agents, in preview
+- url: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+  accessed: '2026-12-28'
+  shows:
+    licence: GitHub's terms cover Actions, which is billed by use
+- url: https://docs.github.com/en/actions/reference/limits
+  accessed: '2026-12-28'
+  shows:
+    con: A workflow run that reaches 35 days is cancelled, and other limits apply

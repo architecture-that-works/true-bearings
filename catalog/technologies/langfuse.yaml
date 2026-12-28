@@ -1,0 +1,48 @@
+id: langfuse
+name: Langfuse
+purpose: Traces, evaluates and manages prompts of agents
+website: https://langfuse.com/
+docs: https://langfuse.com/docs
+repository: https://github.com/langfuse/langfuse
+provides: [tracing]
+works_with: [langgraph, microsoft-agent-framework, ollama, opentelemetry, postgresql, pydantic-ai, vllm]
+interfaces: [REST, Python, OpenTelemetry]
+licence: MIT, some features commercial
+hosting: [laptop, on-premises, cloud]
+cost_model: free core, with paid features
+effort_to_run: high
+pro: Tracing, evaluations and prompt management in one product
+con: Hosting it yourself takes two application containers and four storage services
+search_terms: [LLM observability, prompt management]
+sources:
+- url: https://langfuse.com/self-hosting.md
+  accessed: '2026-12-23'
+  shows:
+    hosting: Can be deployed locally, on cloud infrastructure or on-premises
+    effort_to_run: Two application containers and four storage components
+    con: Two application containers and four storage components
+    cost_model: Can be self-hosted; some add-on features need a license key
+- url: https://github.com/langfuse/langfuse
+  accessed: '2026-12-23'
+  shows:
+    licence: MIT licensed, except for the ee folders
+    purpose: Tracing, evaluations and prompt management
+    tracing: Records model calls and agent actions, and evaluates them
+    pro: Tracing, evaluations and prompt management in one product
+- url: https://langfuse.com/integrations.md
+  accessed: '2026-12-23'
+  shows:
+    interfaces: Python and JS/TS SDKs, and an OpenTelemetry endpoint
+- url: https://langfuse.com/integrations
+  accessed: '2026-12-23'
+  shows:
+    langgraph: Lists LangGraph as an integration
+    pydantic-ai: Lists Pydantic AI as an integration
+    microsoft-agent-framework: Lists Microsoft Agent Framework as an integration
+    ollama: Lists Ollama as an integration
+    vllm: Lists vLLM as an integration
+    opentelemetry: Lists OpenTelemetry as an integration
+- url: https://github.com/langfuse/langfuse/blob/main/docker-compose.yml
+  accessed: '2026-12-23'
+  shows:
+    postgresql: The Docker Compose file includes PostgreSQL

@@ -1,0 +1,93 @@
+id: kubernetes
+name: Kubernetes
+purpose: Runs containers across many machines
+website: https://kubernetes.io/
+docs: https://kubernetes.io/docs/home/
+repository: https://github.com/kubernetes/kubernetes
+provides: [runtime]
+works_with: [langfuse, langgraph, microsoft-agent-framework, mlflow, opentelemetry, postgresql, pydantic-ai,
+  pytorch, qdrant, spark, traefik, vllm, zitadel]
+licence: Apache-2.0
+hosting: [on-premises, cloud]
+effort_to_run: high
+pro: A graduated CNCF project
+con: A cluster needs at least four control parts, plus two on each node
+search_terms: [k8s, AKS, containers, cluster]
+sources:
+- url: https://github.com/kubernetes/kubernetes/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://landscape.cncf.io/
+  accessed: '2026-12-23'
+  shows:
+    pro: A graduated CNCF project since March 2018
+- url: https://github.com/kubernetes/kubernetes
+  accessed: '2026-12-23'
+  shows:
+    purpose: Manages containerised applications across multiple hosts
+    runtime: 'Runtime: deploys, maintains and scales applications'
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: A cluster runs an API server, etcd, a scheduler and a controller manager, and an agent and container
+      runtime on each node
+    con: A cluster runs at least four control parts, plus two on each node
+- url: https://docs.srdphub.com/adr/0001-platform-architecture-and-distribution/
+  accessed: '2026-12-23'
+  shows:
+    traefik: SRDP runs Traefik on it
+    zitadel: SRDP runs Zitadel on it
+    postgresql: SRDP runs PostgreSQL on it
+- url: https://spark.apache.org/docs/latest/
+  accessed: '2026-12-23'
+  shows:
+    spark: 'Apache Spark: can run on a Kubernetes cluster'
+- url: https://github.com/mlflow/mlflow
+  accessed: '2026-12-23'
+  shows:
+    mlflow: 'MLflow: can be self-hosted on Kubernetes'
+- url: https://qdrant.tech/documentation/guides/installation/
+  accessed: '2026-12-23'
+  shows:
+    qdrant: 'Qdrant: recommends Kubernetes or its own cloud for production'
+- url: https://github.com/vllm-project/vllm/blob/main/docs/deployment/k8s.md
+  accessed: '2026-12-23'
+  shows:
+    vllm: 'vLLM: has a guide for deploying on Kubernetes'
+- url: https://github.com/traefik/traefik
+  accessed: '2026-12-23'
+  shows:
+    traefik: 'Traefik: works with Kubernetes'
+- url: https://zitadel.com/docs/self-hosting/deploy/overview
+  accessed: '2026-12-23'
+  shows:
+    zitadel: 'Zitadel: can be deployed on Kubernetes'
+- url: https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/overview/_index.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Runs on-premises, on major public clouds, and the same on a laptop
+- url: https://github.com/langfuse/langfuse-k8s
+  accessed: '2026-12-28'
+  shows:
+    langfuse: 'Langfuse: has a Helm chart for Kubernetes'
+- url: https://github.com/langchain-ai/docs/blob/main/src/langsmith/deploy-standalone-server.mdx
+  accessed: '2026-12-28'
+  shows:
+    langgraph: 'LangGraph: recommends Kubernetes for its Agent Server in production'
+- url: https://learn.microsoft.com/en-us/agent-framework/integrations/azure-functions
+  accessed: '2026-12-28'
+  shows:
+    microsoft-agent-framework: 'Microsoft Agent Framework: durable agents can run on Kubernetes'
+- url: https://github.com/open-telemetry/opentelemetry-helm-charts
+  accessed: '2026-12-28'
+  shows:
+    opentelemetry: 'OpenTelemetry: has Helm charts for Kubernetes'
+- url: https://github.com/kubeflow/trainer
+  accessed: '2026-12-28'
+  shows:
+    pytorch: Kubeflow Trainer runs PyTorch on Kubernetes
+- url: https://github.com/pydantic/pydantic-ai/blob/main/docs/harness/kubernetes-sandbox.md
+  accessed: '2026-12-28'
+  shows:
+    pydantic-ai: 'Pydantic AI: an agent can run its commands and file edits in a Kubernetes pod'

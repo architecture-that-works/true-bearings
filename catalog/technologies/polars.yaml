@@ -1,0 +1,48 @@
+id: polars
+name: Polars
+purpose: Works with tables in Python and other languages
+website: https://pola.rs/
+docs: https://docs.polars.io/
+repository: https://github.com/pola-rs/polars
+provides: [dataframe]
+works_with: [scikit-learn, sqlite, streamlit]
+interfaces: [Python]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: Divides work over the processor cores, and can process data that does not fit in memory
+con: Has no index, and code is written differently than in pandas
+search_terms: [data frame, rust dataframe]
+sources:
+- url: https://github.com/pola-rs/polars/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://docs.polars.io/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A DataFrame library for structured data
+    dataframe: Works with tables
+    interfaces: Available for Python, R and NodeJS
+    effort_to_run: A library; there is no service to run
+    pro: Divides work over the processor cores, and can process data that does not fit in memory
+- url: https://github.com/streamlit/docs/blob/main/content/develop/api-reference/data/dataframe.md
+  accessed: '2026-12-23'
+  shows:
+    streamlit: 'Streamlit: shows Polars dataframes'
+- url: https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/df_output_transform.rst
+  accessed: '2026-12-23'
+  shows:
+    scikit-learn: 'scikit-learn: can return its results as Polars dataframes'
+- url: https://github.com/pola-rs/polars/blob/main/docs/source/user-guide/installation.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Is installed as a package with pip
+- url: https://github.com/pola-rs/polars/blob/main/docs/source/user-guide/io/database.md
+  accessed: '2026-12-28'
+  shows:
+    sqlite: The examples read from a SQLite database
+- url: https://github.com/pola-rs/polars/blob/main/docs/source/user-guide/migration/pandas.md
+  accessed: '2026-12-28'
+  shows:
+    con: Has no index, and code is written differently than in pandas

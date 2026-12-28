@@ -1,0 +1,48 @@
+id: mcp
+name: Model Context Protocol (MCP)
+purpose: A standard way to connect agents to tools and data
+website: https://modelcontextprotocol.io/
+docs: https://modelcontextprotocol.io/docs/getting-started/intro
+repository: https://github.com/modelcontextprotocol/modelcontextprotocol
+provides: [tools]
+works_with: [microsoft-agent-framework, microsoft-foundry, pydantic-ai]
+interfaces: [MCP]
+licence: MIT and Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: A project of the Agentic AI Foundation
+con: Authorisation is optional, so a server may not have it
+search_terms: [tool calling, connectors, function calling]
+sources:
+- url: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is moving from MIT to Apache-2.0
+- url: https://aaif.io/projects
+  accessed: '2026-12-23'
+  shows:
+    pro: A project of the Agentic AI Foundation
+- url: https://modelcontextprotocol.io/docs/learn/architecture
+  accessed: '2026-12-23'
+  shows:
+    purpose: A protocol through which AI applications get context from servers
+    tools: Tools that AI applications can call, next to data and prompts
+    interfaces: JSON-RPC messages over standard input and output, or over HTTP
+    hosting: Servers run locally or remotely
+    effort_to_run: A local server is started by the application; only a remote server has to be kept running
+- url: https://learn.microsoft.com/azure/foundry/agents/overview
+  accessed: '2026-12-23'
+  shows:
+    microsoft-foundry: 'Microsoft Foundry: agents can use remote MCP servers'
+- url: https://pydantic.dev/docs/ai/overview/
+  accessed: '2026-12-23'
+  shows:
+    pydantic-ai: 'Pydantic AI: includes MCP'
+- url: https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools
+  accessed: '2026-12-23'
+  shows:
+    microsoft-agent-framework: 'Microsoft Agent Framework: agents can use tools from MCP servers'
+- url: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/basic/authorization.mdx
+  accessed: '2026-12-28'
+  shows:
+    con: Authorization is optional for implementations

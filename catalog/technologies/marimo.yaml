@@ -1,0 +1,65 @@
+id: marimo
+name: marimo
+purpose: A notebook that is a plain Python file
+website: https://marimo.io/
+docs: https://docs.marimo.io/
+repository: https://github.com/marimo-team/marimo
+provides: [notebook, app]
+works_with: [pandas, polars, pytorch, scikit-learn, sqlite, uv]
+interfaces: [Python, SQL, web interface]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: No hidden state, stored as Python for Git, and deployable as an app
+con: Still below version 1.0. CoreWeave agreed to buy its maker in October 2025
+search_terms: [reactive notebook, python notebook]
+sources:
+- url: https://github.com/marimo-team/marimo/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://docs.marimo.io/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A reactive Python notebook, stored as pure Python
+    interfaces: Python, with native support for SQL
+    pro: No hidden state, stored as Python for Git, and deployable as an app
+    notebook: A reactive Python notebook
+    app: A notebook can be served as a web app
+- url: https://github.com/marimo-team/marimo
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: A Python package, installed with pip
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/working_with_data/sql.md
+  accessed: '2026-12-23'
+  shows:
+    sqlite: SQL cells can query SQLite
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/working_with_data/dataframes.md
+  accessed: '2026-12-23'
+  shows:
+    pandas: Integrates with pandas dataframes
+    polars: Integrates with Polars dataframes
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/deploying/index.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Can be deployed with Docker, on Kubernetes and on cloud machines
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/package_management/index.md
+  accessed: '2026-12-28'
+  shows:
+    uv: Names uv as the place to start for managing packages
+- url: https://github.com/marimo-team/marimo/blob/main/marimo/_output/formatters/pytorch_formatters.py
+  accessed: '2026-12-28'
+  shows:
+    pytorch: Has its own display for PyTorch models
+- url: https://github.com/marimo-team/marimo/blob/main/pyproject.toml
+  accessed: '2026-12-28'
+  shows:
+    con: The version is 0.26.1
+- url: https://www.coreweave.com/news/coreweave-acquires-marimo-to-unify-the-generative-ai-developer-workflow
+  accessed: '2026-12-28'
+  shows:
+    con: CoreWeave announced an agreement to acquire Marimo Inc. in October 2025
+- url: https://github.com/marimo-team/gallery-examples/blob/main/notebooks/library/sklearn-clf.py
+  accessed: '2026-12-28'
+  shows:
+    scikit-learn: The marimo gallery has a scikit-learn example

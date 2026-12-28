@@ -1,0 +1,47 @@
+id: argo-cd
+name: Argo CD
+purpose: Keeps a cluster equal to what Git says
+website: https://argoproj.github.io/cd/
+docs: https://argo-cd.readthedocs.io/en/stable/
+repository: https://github.com/argoproj/argo-cd
+provides: [delivery]
+needs: [kubernetes]
+works_with: [kubernetes]
+interfaces: [YAML, web interface]
+licence: Apache-2.0
+hosting: [on-premises, cloud]
+effort_to_run: high
+pro: Keeps the cluster equal to what Git describes. CNCF graduated
+con: Works only with Kubernetes, and leaves building images to another pipeline
+search_terms: [GitOps, continuous delivery]
+sources:
+- url: https://github.com/argoproj/argo-cd/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://landscape.cncf.io/
+  accessed: '2026-12-23'
+  shows:
+    pro: Argo is a graduated CNCF project since December 2022
+- url: https://argo-cd.readthedocs.io/en/stable/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A declarative, GitOps continuous delivery tool for Kubernetes
+    delivery: 'Delivery: brings the live state of applications to the state described in Git'
+    kubernetes: Runs as a Kubernetes controller and is installed into a cluster
+    interfaces: Offers a web interface and a command line
+    pro: Compares live state with Git, and marks and can correct differences
+    con: Made for Kubernetes
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: Consists of an API server, a repository server and an application controller, inside a Kubernetes
+      cluster
+- url: https://github.com/argoproj/argo-cd/blob/master/docs/getting_started.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Is installed in a Kubernetes cluster with kubectl
+- url: https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/ci_automation.md
+  accessed: '2026-12-28'
+  shows:
+    con: Building and publishing an image happens in a separate CI pipeline

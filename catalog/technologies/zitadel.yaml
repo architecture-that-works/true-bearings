@@ -1,0 +1,35 @@
+id: zitadel
+name: Zitadel
+purpose: Login, roles and projects, hosted by yourself
+website: https://zitadel.com/
+docs: https://zitadel.com/docs
+repository: https://github.com/zitadel/zitadel
+provides: [identity]
+interfaces: [OpenID Connect, SAML, REST]
+licence: AGPL-3.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: high
+pro: Covers people and machine-to-machine access, with a full audit trail
+con: Moved from Apache 2.0 to AGPL 3.0
+search_terms: [SSO, login, IAM]
+sources:
+- url: https://github.com/zitadel/zitadel/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is AGPL-3.0
+- url: https://zitadel.com/blog/apache-to-agpl
+  accessed: '2026-12-23'
+  shows:
+    con: Moved from Apache 2.0 to AGPL 3.0
+- url: https://github.com/zitadel/zitadel
+  accessed: '2026-12-28'
+  shows:
+    purpose: An open source identity and access management platform
+    identity: 'Identity: single sign-on, several login methods and an audit trail'
+    interfaces: OpenID Connect and SAML, with gRPC and REST APIs
+    pro: Offers machine-to-machine login and a complete audit trail
+- url: https://zitadel.com/docs/self-hosting/deploy/overview
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: Needs the Zitadel server and a PostgreSQL instance
+    hosting: Runs on Linux and macOS, with Docker Compose or on Kubernetes

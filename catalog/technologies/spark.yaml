@@ -1,0 +1,44 @@
+id: spark
+name: Apache Spark
+purpose: Processes data across many machines
+website: https://spark.apache.org/
+docs: https://spark.apache.org/docs/latest/
+repository: https://github.com/apache/spark
+provides: [dataframe, transformation]
+works_with: [unity-catalog]
+interfaces: [Python, SQL, JDBC]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: high
+pro: Runs on one machine or a cluster, with APIs in Java, Scala, Python and R
+con: Programs may need tuning, because processor, network or memory can hold them back
+search_terms: [pyspark, big data, distributed]
+sources:
+- url: https://github.com/apache/spark/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://spark.apache.org/docs/latest/
+  accessed: '2026-12-23'
+  shows:
+    purpose: An engine for large-scale data processing
+    interfaces: APIs in Java, Scala, Python and R
+    hosting: Runs on one machine with Java, or on a cluster with its own manager, YARN or Kubernetes
+    pro: Runs on one machine or a cluster, and has APIs in Java, Scala, Python and R
+- url: https://spark.apache.org/docs/latest/cluster-overview.html
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: 'For large data: a cluster manager, and executors on the nodes. One machine needs only Java'
+- url: https://github.com/apache/spark
+  accessed: '2026-12-23'
+  shows:
+    dataframe: Works with tables through DataFrames
+    transformation: Transforms data with SQL
+- url: https://unitycatalog.io/docs/
+  accessed: '2026-12-23'
+  shows:
+    unity-catalog: 'Unity Catalog: works with Spark'
+- url: https://github.com/apache/spark/blob/master/docs/tuning.md
+  accessed: '2026-12-28'
+  shows:
+    con: Programs can be bottlenecked by processor, network bandwidth or memory

@@ -1,0 +1,42 @@
+id: microsoft-foundry
+name: Microsoft Foundry
+purpose: A managed platform to build and host agents
+website: https://azure.microsoft.com/products/ai-foundry/
+docs: https://learn.microsoft.com/en-us/azure/foundry/
+provides: [runtime, model-access, agent-state, tracing]
+interfaces: [REST, Python, .NET]
+licence: commercial
+hosting: [cloud]
+cost_model: usage-based
+effort_to_run: low
+pro: Hosts LangGraph and Agent Framework code, and gives each hosted agent its own Entra identity
+con: Some features, such as the agent optimizer, are still in preview
+search_terms: [Azure AI Foundry, Azure OpenAI, hosted agents]
+sources:
+- url: https://learn.microsoft.com/azure/foundry/agents/overview
+  accessed: '2026-12-23'
+  shows:
+    pro: Hosts LangGraph and Agent Framework code, and gives each hosted agent an Entra identity
+    con: Some features, such as the agent optimizer, are in preview
+    runtime: Runs hosted agents
+    agent-state: Keeps session state
+    tracing: Traces every model call and tool call
+- url: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
+  accessed: '2026-12-23'
+  shows:
+    purpose: A platform to build AI agents, models and apps
+    interfaces: Applications in Python, C#, JavaScript or Java
+    effort_to_run: Foundry runs the agents, with scaling, identity and observability
+    model-access: Offers models for building agents and apps
+- url: https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Models are usually billed by tokens, and hosted agents by allocated CPU and memory
+- url: https://www.microsoft.com/licensing/terms/
+  accessed: '2026-12-28'
+  shows:
+    licence: Microsoft's Product Terms govern the use of its products and online services
+- url: https://learn.microsoft.com/en-us/azure/foundry/reference/region-support
+  accessed: '2026-12-28'
+  shows:
+    hosting: Is offered in Azure cloud regions

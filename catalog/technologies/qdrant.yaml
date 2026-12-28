@@ -1,0 +1,34 @@
+id: qdrant
+name: Qdrant
+purpose: A database made for vector search
+website: https://qdrant.tech/
+docs: https://qdrant.tech/documentation/
+repository: https://github.com/qdrant/qdrant
+provides: [retrieval]
+interfaces: [REST, gRPC, Python]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free, or managed by its maker
+effort_to_run: medium
+pro: Made for extended filtering
+con: Needs its own block storage, and several nodes to stay available
+search_terms: [vector database, semantic search, embeddings]
+sources:
+- url: https://github.com/qdrant/qdrant/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://github.com/qdrant/qdrant
+  accessed: '2026-12-23'
+  shows:
+    purpose: A vector similarity search engine and vector database
+    retrieval: 'Retrieval: stores, searches and manages vectors'
+    interfaces: An API with clients for Python, JavaScript, Go, Rust, .NET and Java
+    cost_model: The engine is open source; Qdrant Cloud is managed and has a free tier
+    effort_to_run: One container is enough to run it locally
+    pro: Made for extended filtering
+- url: https://qdrant.tech/documentation/guides/installation/
+  accessed: '2026-12-23'
+  shows:
+    hosting: Docker for testing, Kubernetes or the managed cloud for production
+    con: Needs its own block storage, and several nodes to stay available

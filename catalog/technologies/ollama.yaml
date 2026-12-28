@@ -1,0 +1,45 @@
+id: ollama
+name: Ollama
+purpose: Runs open language models on your own machine
+website: https://ollama.com/
+docs: https://docs.ollama.com/
+repository: https://github.com/ollama/ollama
+provides: [model-access]
+works_with: [pydantic-ai]
+interfaces: [REST]
+licence: MIT
+hosting: [laptop, on-premises]
+cost_model: free
+effort_to_run: medium
+pro: When it runs locally, its makers do not see your prompts or data
+con: On most systems a model handles one request at a time by default
+search_terms: [local LLM, open models]
+sources:
+- url: https://github.com/ollama/ollama/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/ollama.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The engine is free without an enterprise version; hosted models are sold beside it
+    effort_to_run: One local server that offers a REST API
+- url: https://docs.ollama.com/
+  accessed: '2026-12-23'
+  shows:
+    purpose: Runs open models for your apps and coding agents
+    model-access: Model access through its API
+    interfaces: Its own API, and works with OpenAI and Anthropic clients
+- url: https://github.com/ollama/ollama
+  accessed: '2026-12-23'
+  shows:
+    hosting: Installs on macOS, Windows and Linux, and as a Docker image
+- url: https://pydantic.dev/docs/ai/models/overview/
+  accessed: '2026-12-23'
+  shows:
+    pydantic-ai: 'Pydantic AI: lists Ollama as a model provider'
+- url: https://github.com/ollama/ollama/blob/main/docs/faq.mdx
+  accessed: '2026-12-28'
+  shows:
+    pro: Runs locally, and prompts and data are not seen when you do; cloud models do process them
+    con: The default number of parallel requests per model is 1, except on Apple Metal

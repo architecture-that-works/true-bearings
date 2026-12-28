@@ -1,0 +1,57 @@
+id: delta-lake
+name: Delta Lake
+purpose: Lakehouse table format
+website: https://delta.io/
+docs: https://docs.delta.io/
+repository: https://github.com/delta-io/delta
+provides: [lakehouse]
+works_with: [duckdb, pandas, polars, spark, unity-catalog]
+interfaces: [Spark, Python, SQL]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: The storage layer under lakehouse tables on Databricks
+con: On a local file system, several writers at the same time may not be supported
+search_terms: [delta tables, table format]
+sources:
+- url: https://github.com/delta-io/delta/blob/master/LICENSE.txt
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://docs.delta.io/latest/index.html
+  accessed: '2026-12-23'
+  shows:
+    purpose: An open source project for building a lakehouse on top of data lakes
+    lakehouse: 'Lakehouse: adds tables on top of S3, ADLS, GCS and HDFS'
+    hosting: Works on S3, Azure Data Lake, Google Cloud Storage and HDFS
+    spark: Has a connector for Spark
+- url: https://docs.delta.io/latest/quick-start.html
+  accessed: '2026-12-23'
+  shows:
+    interfaces: SQL, Python, Scala and Java, through Spark
+    hosting: The guide runs on a local machine
+    effort_to_run: Added to Spark as a package; there is no Delta service to run
+- url: https://github.com/duckdb/duckdb
+  accessed: '2026-12-23'
+  shows:
+    duckdb: 'DuckDB: works with Delta Lake tables'
+- url: https://unitycatalog.io/docs/
+  accessed: '2026-12-23'
+  shows:
+    unity-catalog: 'Unity Catalog: works with Delta Lake'
+- url: https://github.com/delta-io/delta-rs/blob/main/docs/integrations/delta-lake-pandas.md
+  accessed: '2026-12-28'
+  shows:
+    pandas: Has a guide for use with pandas
+- url: https://github.com/delta-io/delta-rs/blob/main/docs/integrations/delta-lake-polars.md
+  accessed: '2026-12-28'
+  shows:
+    polars: Has a guide for use with Polars
+- url: https://learn.microsoft.com/en-us/azure/databricks/delta/
+  accessed: '2026-12-28'
+  shows:
+    pro: The optimized storage layer that provides the foundation for tables in a lakehouse on Databricks
+- url: https://github.com/delta-io/delta/blob/master/docs/src/content/docs/delta-storage.mdx
+  accessed: '2026-12-28'
+  shows:
+    con: A local file system may not support concurrent transactional writes

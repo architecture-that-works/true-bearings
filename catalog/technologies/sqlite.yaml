@@ -1,0 +1,43 @@
+id: sqlite
+name: SQLite
+purpose: A database in one file
+website: https://sqlite.org/
+docs: https://www.sqlite.org/docs.html
+provides: [data-store, agent-state]
+works_with: [streamlit]
+interfaces: [SQL, Python]
+licence: public domain
+hosting: [laptop, on-premises, cloud]
+cost_model: free
+effort_to_run: low
+pro: Needs no configuration and no separate server
+con: One writer at a time
+search_terms: [embedded database, local database]
+sources:
+- url: https://sqlite.org/about.html
+  accessed: '2026-12-28'
+  shows:
+    purpose: A complete SQL database is contained in a single disk file
+    interfaces: Described as a SQL database engine
+    licence: The code is in the public domain, free for any purpose
+    cost_model: Source code is free; paid professional support exists
+    effort_to_run: Serverless and zero-configuration, with no separate server process
+    pro: Zero-configuration, with no separate server process
+    data-store: A transactional SQL database engine
+    hosting: Runs inside the program that uses it, and its files can be copied between systems
+- url: https://sqlite.org/whentouse.html
+  accessed: '2026-12-23'
+  shows:
+    con: Allows one writer at any instant, and unlimited readers
+- url: https://docs.langchain.com/oss/python/langgraph/checkpointers
+  accessed: '2026-12-23'
+  shows:
+    agent-state: Stores LangGraph checkpoints, for experiments and local work
+- url: https://docs.python.org/3/library/sqlite3.html
+  accessed: '2026-12-23'
+  shows:
+    interfaces: Python has a module for SQLite in its standard library
+- url: https://github.com/streamlit/docs/blob/main/content/develop/concepts/connections/connecting-to-data.md
+  accessed: '2026-12-28'
+  shows:
+    streamlit: 'Streamlit: its guide starts with a local SQLite database'

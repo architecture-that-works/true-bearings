@@ -1,0 +1,37 @@
+id: vllm
+name: vLLM
+purpose: Serves language models to many users at once
+website: https://vllm.ai/
+docs: https://docs.vllm.ai/en/latest/
+repository: https://github.com/vllm-project/vllm
+provides: [model-access]
+interfaces: [OpenAI-compatible API]
+licence: Apache-2.0
+hosting: [on-premises, cloud]
+cost_model: free, you pay for GPUs
+effort_to_run: high
+pro: Its server works with clients made for the OpenAI API
+con: Made for GPUs and similar hardware, though it also runs on ordinary processors
+search_terms: [model serving, inference, self-hosted LLM]
+sources:
+- url: https://github.com/vllm-project/vllm/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/vllm.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The full engine is open source, without a commercial version
+- url: https://docs.vllm.ai/en/latest/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A library to run and serve language models
+    model-access: Model access through its own API server
+    interfaces: A server that is compatible with the OpenAI API, plus Anthropic Messages and gRPC
+    effort_to_run: One API server on NVIDIA or AMD GPUs; processors without a GPU are also supported
+    con: Made for GPUs and similar hardware, though it also runs on ordinary processors
+    pro: Has a server that is compatible with the OpenAI API
+- url: https://github.com/vllm-project/vllm/blob/main/docs/deployment/frameworks/skypilot.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Can run on clouds and on Kubernetes

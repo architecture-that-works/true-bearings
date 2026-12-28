@@ -1,0 +1,59 @@
+id: azure-data-lake
+name: Azure Data Lake Storage
+purpose: Large-scale file storage in Azure
+website: https://azure.microsoft.com/products/storage/data-lake-storage/
+docs: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction
+provides: [object-storage]
+works_with: [databricks, delta-lake, duckdb, ducklake, entra-id, iceberg, spark]
+interfaces: [REST]
+licence: commercial
+hosting: [cloud]
+cost_model: usage-based
+effort_to_run: low
+pro: Always keeps several copies of the data
+con: Available only as part of Azure Storage
+search_terms: [ADLS, blob storage, object storage]
+sources:
+- url: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction
+  accessed: '2026-12-23'
+  shows:
+    purpose: A set of capabilities for big data analytics, built on Azure Blob Storage
+    object-storage: 'Object storage: it is Azure Blob Storage with a hierarchical namespace'
+    cost_model: Priced at Azure Blob Storage levels
+    interfaces: REST APIs and the ABFS driver
+    hosting: A setting on an Azure storage account, so it runs in Azure
+    effort_to_run: A setting on an Azure storage account; Microsoft runs it
+    spark: Spark reads it through the ABFS driver
+    con: It is a setting on an Azure storage account
+- url: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-access-control-model
+  accessed: '2026-12-23'
+  shows:
+    entra-id: Role-based access and access lists use identities in Entra ID
+- url: https://docs.delta.io/latest/index.html
+  accessed: '2026-12-23'
+  shows:
+    delta-lake: 'Delta Lake: works on top of Azure Data Lake Storage'
+- url: https://github.com/duckdb/duckdb
+  accessed: '2026-12-23'
+  shows:
+    duckdb: 'DuckDB: reads and writes files on Azure storage'
+- url: https://www.microsoft.com/licensing/terms/
+  accessed: '2026-12-28'
+  shows:
+    licence: Microsoft's Product Terms govern the use of its products and online services
+- url: https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage
+  accessed: '2026-12-28'
+  shows:
+    databricks: 'Databricks: connects to it through the ABFS driver'
+- url: https://github.com/duckdb/ducklake-web/blob/main/docs/stable/duckdb/usage/choosing_storage.md
+  accessed: '2026-12-28'
+  shows:
+    ducklake: 'DuckLake: lists Azure Blob Store as storage'
+- url: https://github.com/apache/iceberg-python/blob/main/mkdocs/docs/configuration.md
+  accessed: '2026-12-28'
+  shows:
+    iceberg: 'Iceberg: its Python library has settings for Azure Data Lake Storage'
+- url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+  accessed: '2026-12-28'
+  shows:
+    pro: Azure Storage always stores multiple copies of your data

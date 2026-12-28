@@ -1,0 +1,247 @@
+# The lowest level: everything a capability needs is here. Its place on the map is in map.yaml.
+# id never changes, name can. Technologies and patterns refer to the id.
+# related: other capabilities that this one may also need. A group on the map shows those of all its capabilities.
+# shows: what the page says about this capability, or about a related one.
+
+- id: app
+  name: Apps and APIs
+  description: What people or other systems use to reach the solution
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      app: Has a domain for data and AI apps
+
+- id: notebook
+  name: Notebooks
+  description: Interactive analysis in code
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      notebook: Places notebooks with the tools for data scientists and engineers
+
+- id: reporting
+  name: Reporting
+  description: Dashboards and reports for business users
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      reporting: Has a domain for BI tools
+
+- id: agent-framework
+  name: Agent framework
+  description: The code structure and control flow of an agent
+  related: [model-access, tools, app, identity, runtime, tracing, monitoring, delivery]
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      agent-framework: Lists agent frameworks under AI Agent
+      tools: Lists agent tools and protocols under AI Agent
+  - url: https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components
+    accessed: '2026-12-28'
+    shows:
+      model-access: Names AI models and a model runtime as components of an agent system
+      app: Names a frontend framework as a component of an agent system
+      identity: Names security and governance as a component, with agent identities and access policies
+      runtime: Names the agent runtime as a component of an agent system
+      monitoring: Describes logging and monitoring as part of the agent runtime
+  - url: https://opentelemetry.io/blog/2025/ai-agent-observability/
+    accessed: '2026-12-28'
+    shows:
+      tracing: Tracing helps to diagnose problems in agent applications
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops03-bp02.html
+    accessed: '2026-12-28'
+    shows:
+      delivery: Lists CI/CD pipelines for agent systems as a best practice
+
+- id: agent-state
+  name: Agent state
+  description: Conversation and progress an agent must remember
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      agent-state: Lists state and memory under AI Agent
+
+- id: retrieval
+  name: Retrieval
+  description: Search over documents by meaning
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      retrieval: Lists RAG and vector databases under AI Agent
+
+- id: machine-learning
+  name: Machine learning
+  description: Training and using predictive models
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      machine-learning: Has a domain for analytics, machine learning and AI
+
+- id: experiment-tracking
+  name: Experiment tracking
+  description: Records of model runs, parameters and results
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      experiment-tracking: Describes MLflow as tracking experiments and managing the model lifecycle
+
+- id: delivery
+  name: Delivery
+  description: Getting tested changes into a running environment
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      delivery: Lists Argo and GitHub Actions under App Definition and Development
+
+- id: model-access
+  name: Model access
+  description: Where language models run and how they are called
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      model-access: Places model serving in the same domain as machine learning
+
+- id: data-store
+  name: Data store
+  description: Where working data is kept and queried
+  sources:
+  - url: https://github.com/currentai-org/os-ai-map/blob/main/sources/categories/storage.yaml
+    accessed: '2026-12-28'
+    shows:
+      data-store: Has a category for data stores, indexes and file systems
+
+- id: object-storage
+  name: Object storage
+  description: Cheap storage for large files
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      object-storage: Has a storage domain, built on object storage
+
+- id: lakehouse
+  name: Lakehouse tables
+  description: Managed tables with history on file storage
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      lakehouse: Places Delta Lake and Iceberg in the storage layer
+
+- id: transformation
+  name: Transformation
+  description: Turning raw data into usable tables
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      transformation: Has a domain for ingest and transform
+
+- id: dataframe
+  name: Dataframes
+  description: Working with tables in code
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      dataframe: Names Spark as the engine for data workloads
+
+- id: data-catalog
+  name: Data catalog
+  description: Finding data and governing who may use it
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      data-catalog: Places metadata management in its governance domain
+
+- id: data-quality
+  name: Data quality
+  description: Checking that data meets expectations
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      data-quality: Places data quality monitoring in its governance domain
+
+- id: ingestion
+  name: Ingestion
+  description: Loading data from source systems
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      ingestion: Has a domain for ingest and transform
+
+- id: tools
+  name: Tool connections
+  description: How an agent reaches tools and data
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      tools: Lists agent tools and protocols under AI Agent
+
+- id: orchestration
+  name: Pipeline orchestration
+  description: Scheduling, retrying and tracking pipelines
+  sources:
+  - url: https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/scope
+    accessed: '2026-12-28'
+    shows:
+      orchestration: Describes automation as workflow management for data processing and other pipelines
+
+- id: monitoring
+  name: Monitoring
+  description: Health and performance of running services
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      monitoring: Lists Grafana and OpenTelemetry under Observability
+
+- id: tracing
+  name: Agent tracing and evaluation
+  description: What an agent did, and how good it was
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      tracing: Lists Langfuse under Observability
+
+- id: identity
+  name: Identity
+  description: Login, roles and service accounts
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      identity: Lists Keycloak and Zitadel under Security & Compliance
+
+- id: runtime
+  name: Runtime
+  description: Where the code runs
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      runtime: Lists Docker Compose under App Definition and Development
+
+- id: ingress
+  name: Ingress
+  description: Routing and securing incoming traffic
+  sources:
+  - url: https://github.com/cncf/landscape/blob/master/landscape.yml
+    accessed: '2026-12-28'
+    shows:
+      ingress: Lists Traefik under API Gateway

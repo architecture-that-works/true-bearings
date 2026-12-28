@@ -1,0 +1,28 @@
+id: ai-agent
+kind: ai-agent
+name: One agent with a framework and a model
+blocks:                       # needs: what the name says. consider: optional parts that a source describes
+  agent: {type: agent, name: Agent, needs: [agent-framework], consider: [tools]}   # tools run inside the agent
+  model: {type: service, name: Language model, needs: [model-access]}
+  state: {type: store, name: Conversation state, consider: [agent-state]}
+  traces: {type: service, name: Traces, consider: [tracing]}
+  documents: {type: store, name: Document search, consider: [retrieval]}
+arrows:
+  - [user, agent, asks]
+  - [agent, model, prompts]
+  - [agent, state, remembers in]
+  - [agent, traces, reports to]
+  - [agent, documents, searches]
+sources:
+- url: https://www.anthropic.com/engineering/building-effective-agents
+  accessed: '2026-12-28'
+  shows:
+    model-access: In an agent, a language model directs its own process and use of tools
+    tools: Names tools as an addition to the language model
+    agent-state: Names memory as an addition to the language model
+    retrieval: Names retrieval as an addition to the language model
+- url: https://opentelemetry.io/blog/2025/ai-agent-observability/
+  accessed: '2026-12-28'
+  shows:
+    agent-framework: A framework provides the infrastructure to develop, manage and deploy agents
+    tracing: Tracing helps to diagnose problems in agent applications

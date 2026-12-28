@@ -1,0 +1,39 @@
+id: traefik
+name: Traefik
+purpose: Routes and encrypts incoming web traffic
+website: https://traefik.io/traefik
+docs: https://doc.traefik.io/traefik/
+repository: https://github.com/traefik/traefik
+provides: [ingress]
+works_with: [zitadel]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: medium
+pro: Finds services by itself by inspecting your infrastructure
+con: Cannot run as several instances when it handles Let's Encrypt certificates itself
+search_terms: [reverse proxy, load balancer, gateway]
+sources:
+- url: https://github.com/traefik/traefik/blob/master/LICENSE.md
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://doc.traefik.io/traefik/
+  accessed: '2026-12-23'
+  shows:
+    purpose: An open source application proxy
+    ingress: 'Ingress: finds the right configuration for your services'
+    pro: Finds services by itself by inspecting your infrastructure
+- url: https://github.com/traefik/traefik
+  accessed: '2026-12-28'
+  shows:
+    purpose: A reverse proxy and load balancer
+    effort_to_run: One proxy, pointed at the platform your services run on
+    hosting: Comes as a single program and as an official Docker image
+- url: https://zitadel.com/docs/self-hosting/manage/reverseproxy/traefik
+  accessed: '2026-12-28'
+  shows:
+    zitadel: 'Zitadel: has a guide for running it behind Traefik'
+- url: https://github.com/traefik/traefik/blob/master/docs/content/reference/install-configuration/tls/certificate-resolvers/acme.md
+  accessed: '2026-12-28'
+  shows:
+    con: Several instances with Let's Encrypt enabled are not possible; it names cert-manager for that on Kubernetes

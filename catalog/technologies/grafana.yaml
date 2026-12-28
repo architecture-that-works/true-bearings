@@ -1,0 +1,51 @@
+id: grafana
+name: Grafana
+purpose: Dashboards and alerts for running systems
+website: https://grafana.com/
+docs: https://grafana.com/docs/grafana/latest/
+repository: https://github.com/grafana/grafana
+provides: [monitoring]
+works_with: [keycloak, kubernetes, opentelemetry, postgresql]
+interfaces: [web interface, REST]
+licence: AGPL-3.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free, or managed by its maker
+effort_to_run: medium
+pro: Combines different data sources in one graph
+con: The default licence is AGPL-3.0
+search_terms: [dashboards, Prometheus, alerting]
+sources:
+- url: https://github.com/grafana/grafana/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is AGPL-3.0
+- url: https://github.com/grafana/grafana
+  accessed: '2026-12-23'
+  shows:
+    purpose: A platform to query, visualise and set alerts on metrics
+    monitoring: 'Monitoring: dashboards, exploration of logs and metrics, and alerts'
+    interfaces: A web interface with dashboards
+    pro: Mixes different data sources in one graph
+- url: https://grafana.com/docs/grafana/latest/setup-grafana/installation/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: One service, with an embedded SQLite database by default
+    hosting: Runs on Linux, macOS and Windows, in Docker and on Kubernetes
+    kubernetes: Can be installed on Kubernetes
+- url: https://grafana.com/docs/grafana/latest/datasources/
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Some features need Grafana Enterprise or Grafana Cloud
+    postgresql: PostgreSQL is a built-in data source
+- url: https://github.com/grafana/grafana/blob/main/docs/sources/setup-grafana/configure-access/configure-authentication/keycloak/index.md
+  accessed: '2026-12-28'
+  shows:
+    keycloak: Has a guide for signing in with Keycloak
+- url: https://github.com/grafana/docker-otel-lgtm
+  accessed: '2026-12-28'
+  shows:
+    opentelemetry: Offers an image that shows data from the OpenTelemetry Collector in Grafana
+- url: https://github.com/grafana/grafana/blob/main/LICENSING.md
+  accessed: '2026-12-28'
+  shows:
+    con: The default licence for the project is AGPL-3.0

@@ -1,0 +1,29 @@
+id: data-science
+kind: data-science
+name: Data science with a notebook and a data store
+blocks:                       # one box each in the drawing. needs: what the name says. consider: optional parts that a source describes
+  notebook: {type: service, name: Notebook, needs: [notebook], consider: [dataframe, machine-learning]}   # libraries live inside a box
+  data: {type: store, name: Data store, needs: [data-store]}
+  runs: {type: service, name: Experiment records, consider: [experiment-tracking]}
+  tables: {type: service, name: Table building, consider: [transformation]}
+  schedule: {type: service, name: Scheduler, consider: [orchestration]}
+arrows:
+  - [user, notebook, explores data in]
+  - [notebook, data, queries]
+  - [notebook, runs, records runs in]
+  - [tables, data, builds tables in]
+  - [schedule, tables, starts]
+sources:
+- url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+  accessed: '2026-12-28'
+  shows:
+    notebook: Data scientists write and run experimental code in notebooks
+    dataframe: Data analysis and data preparation are steps of the process
+    machine-learning: Model training is a step of the process
+    transformation: Data preparation is a step of the process
+    orchestration: A pipeline can run on a schedule
+- url: https://learn.microsoft.com/en-us/fabric/data-science/tutorial-data-science-introduction
+  accessed: '2026-12-28'
+  shows:
+    data-store: Keeps the data in a lakehouse that notebooks can open
+    experiment-tracking: Tracks experiments with MLflow

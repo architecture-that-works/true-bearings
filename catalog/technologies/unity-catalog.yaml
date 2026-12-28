@@ -1,0 +1,46 @@
+id: unity-catalog
+name: Unity Catalog
+purpose: Governs access to data and models
+website: https://www.unitycatalog.io/
+docs: https://unitycatalog.io/docs/
+repository: https://github.com/unitycatalog/unitycatalog
+provides: [data-catalog]
+interfaces: [REST, SQL]
+licence: Apache-2.0
+hosting: [on-premises, cloud]
+effort_to_run: medium
+pro: Governs, audits and secures data and AI assets through one interface
+con: Its access control relies on an external login provider, such as Google or Okta
+search_terms: [data governance, metastore, permissions]
+sources:
+- url: https://github.com/unitycatalog/unitycatalog/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://unitycatalog.io/docs/
+  accessed: '2026-12-23'
+  shows:
+    purpose: An open catalog for tables, volumes, functions and models
+    data-catalog: A data catalog that governs data once for several engines
+    interfaces: REST APIs, including the Iceberg REST catalog
+    effort_to_run: One server, with PostgreSQL for its data in production
+    duckdb: Works with DuckDB
+    polars: Works with Polars
+    pandas: Works with pandas
+- url: https://github.com/unitycatalog/unitycatalog
+  accessed: '2026-12-23'
+  shows:
+    pro: Governs, audits and secures data and AI assets through one interface
+- url: https://github.com/unitycatalog/unitycatalog/blob/main/docs/docker_compose.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Runs on one machine with Docker Compose
+- url: https://github.com/unitycatalog/unitycatalog/tree/main/helm
+  accessed: '2026-12-28'
+  shows:
+    hosting: Has a Helm chart for Kubernetes
+- url: https://github.com/unitycatalog/unitycatalog/blob/main/docs/server/auth.md
+  accessed: '2026-12-28'
+  shows:
+    con: Access control works with an external authentication provider, such as Google or Okta
+works_with: [duckdb, pandas, polars]
