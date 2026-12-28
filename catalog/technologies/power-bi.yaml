@@ -1,0 +1,40 @@
+id: power-bi
+name: Power BI
+purpose: Reports and dashboards for business users
+website: https://www.microsoft.com/power-platform/products/power-bi
+docs: https://learn.microsoft.com/en-us/power-bi/
+provides: [reporting]
+works_with: [spark]
+licence: commercial
+hosting: [on-premises, cloud]
+cost_model: per user
+effort_to_run: low
+pro: Lets business users and report makers connect, visualise and share data
+con: Needs licences per user or for capacity
+search_terms: [dashboard, BI, Fabric, reporting]
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+  accessed: '2026-12-23'
+  shows:
+    purpose: Microsoft's business analytics platform
+    reporting: Reports and dashboards
+    effort_to_run: The Power BI service is used in the browser
+    pro: Lets business users and report makers connect, visualise and share data
+- url: https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Licences per user (Free, Pro, Premium Per User) or for capacity
+    con: Uses licences per user or for capacity
+    licence: Sold in Free, Pro and Premium Per User licences
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-power-bi-security
+  accessed: '2026-12-23'
+  shows:
+    hosting: The Power BI service is built on Azure
+- url: https://learn.microsoft.com/en-us/power-bi/report-server/get-started
+  accessed: '2026-12-28'
+  shows:
+    hosting: Power BI Report Server runs on-premises
+- url: https://learn.microsoft.com/en-us/power-query/connectors/spark
+  accessed: '2026-12-28'
+  shows:
+    spark: Has a connector for Spark

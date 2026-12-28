@@ -1,0 +1,46 @@
+id: dlt
+name: dlt
+purpose: Loads data from APIs, databases and SaaS tools
+website: https://dlthub.com/
+docs: https://dlthub.com/docs/intro
+repository: https://github.com/dlt-hub/dlt
+provides: [ingestion]
+works_with: [delta-lake, duckdb, ducklake, iceberg, postgresql]
+interfaces: [Python]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free, with a paid platform
+effort_to_run: low
+pro: Automates incremental loading and changing schemas
+con: Sends anonymous usage data by default, which can be switched off
+search_terms: [data load tool, extract load, ELT, connectors]
+sources:
+- url: https://github.com/dlt-hub/dlt/blob/master/LICENSE.txt
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://dlthub.com/docs/intro
+  accessed: '2026-12-23'
+  shows:
+    purpose: A Python library that loads data from messy sources into structured datasets
+    ingestion: Ingestion from REST APIs, SQL databases, cloud storage and Python data
+    interfaces: A Python library
+    hosting: Can be deployed anywhere Python runs
+    effort_to_run: A Python library, installed with pip
+    pro: Automates incremental loading and schema evolution
+- url: https://dlthub.com/docs/dlt-ecosystem/destinations/
+  accessed: '2026-12-23'
+  shows:
+    duckdb: Loads data into DuckDB
+    ducklake: Loads data into DuckLake
+    postgresql: Loads data into PostgreSQL
+    iceberg: Loads data into Iceberg tables
+    delta-lake: Loads data into Delta Lake tables
+- url: https://github.com/dlt-hub/dlt
+  accessed: '2026-12-23'
+  shows:
+    cost_model: The library is open source; a managed platform, dltHub, was launched in March 2026
+- url: https://github.com/dlt-hub/dlt/blob/devel/docs/website/docs/reference/telemetry.md
+  accessed: '2026-12-28'
+  shows:
+    con: Collects anonymous usage information, which can be disabled at any moment

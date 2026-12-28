@@ -1,0 +1,60 @@
+id: dagster
+name: Dagster
+purpose: Orchestrates pipelines around the data they produce
+website: https://dagster.io/
+docs: https://dagster.io/docs
+repository: https://github.com/dagster-io/dagster
+provides: [orchestration]
+works_with: [databricks, dbt, delta-lake, dlt, docker-compose, duckdb, ducklake, iceberg, kubernetes, mlflow,
+  polars, postgresql, spark]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: high
+pro: Lineage and observability are built in
+con: Prefect announced in July 2026 that it is buying it
+search_terms: [orchestrator, pipelines, scheduler]
+sources:
+- url: https://github.com/dagster-io/dagster/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://thenewstack.io/prefect-acquires-dagster-orchestrator/
+  accessed: '2026-12-23'
+  shows:
+    con: Prefect announced in July 2026 that it is buying Dagster
+- url: https://dagster.io/docs/deployment/oss/oss-deployment-architecture
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: 'Requires three long-running services: the webserver, the daemon and the code location server'
+- url: https://dagster.io/docs/deployment/oss/deployment-options
+  accessed: '2026-12-23'
+  shows:
+    hosting: Lists local deployment, Docker Compose, Kubernetes, AWS and Google Cloud
+    docker-compose: Can be deployed with Docker Compose
+- url: https://dagster.io/docs/integrations/libraries
+  accessed: '2026-12-23'
+  shows:
+    dbt: Has an integration for dbt
+    dlt: Has an integration for dlt
+    kubernetes: Has an integration for Kubernetes
+    mlflow: Has an integration for MLflow
+    polars: Has an integration for Polars
+    postgresql: Has an integration for PostgreSQL
+    spark: Has an integration for Spark
+    databricks: Has an integration for Databricks
+    delta-lake: Has an integration for Delta Lake
+    iceberg: Has an integration for Iceberg
+- url: https://github.com/dagster-io/dagster
+  accessed: '2026-12-23'
+  shows:
+    purpose: A data pipeline orchestrator with integrated lineage and observability
+    orchestration: Orchestration of data pipelines
+    pro: Lineage and observability are built in
+- url: https://github.com/dagster-io/dagster/tree/master/python_modules/libraries/dagster-duckdb
+  accessed: '2026-12-28'
+  shows:
+    duckdb: Has its own library for DuckDB
+- url: https://github.com/srdp-hub/srdp/blob/main/docs/adr/0003-data-catalog-lineage-and-observability.md
+  accessed: '2026-12-28'
+  shows:
+    ducklake: SRDP writes all data through Dagster into DuckLake

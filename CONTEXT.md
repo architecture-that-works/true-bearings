@@ -38,6 +38,7 @@ Constraints.
 |---------|------|--------------|
 | `src/` | Application logic, config, utilities | Developer tooling |
 | `src/utils/` | Generic transferable modules (`m_*.py`) | Project-specific logic |
+| `catalog/` | The facts: capabilities, technologies and patterns, with their sources | Code; how a design is chosen |
 | `docs/adr/` | This project's own Architecture Decision Records (MADR); ADR-000 is the blank form; this project's ADRs start at ADR-001 | Live documentation |
 
 ## Module Map
@@ -49,13 +50,14 @@ Navigation index for agents — how to use it is the Context Protocol in `AGENTS
 | main | `src/main.py` | `src/` | the sample HTTP server and its greeting |
 | config | `src/config.py` | `src/` | reads the settings from `.env` |
 | utils | `src/utils/` | `src/utils/` | `m_*.py` modules — generic only |
+| catalog data | `catalog/` | `catalog/` | the facts as YAML; `catalog/README.md` — the format and the rules for sources |
 | tests | `tests/` | (cross-cutting) | `tests/README.md` — the map of the tests and how to run them; `tests/conftest.py` — shared pytest fixtures; `tests/app/` — the application in `src/` by what it does, counted by the `src/` coverage gate; the template's own test folders are mapped in `TEMPLATE.md` |
 | ADRs (this project) | `docs/adr/` | `docs/adr/` | ADR-000 is the blank form; this project's ADRs start at ADR-001 |
 | `<domain>` | `src/<domain>/` | declared on first feature | declared on first feature |
 
 **Planned modules.** These do not exist yet, so no path is given. Each gets its row in the table above in the change that adds it.
 
-- **catalog** — holds the general facts about capabilities, technologies and patterns, with their sources
+- **catalog** — reads and checks the facts in `catalog/`
 - **plan** — turns a use case into a design
 - **document** — writes a design as a drawn document
 - **map** — writes the capability map as one file

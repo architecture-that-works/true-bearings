@@ -1,0 +1,70 @@
+id: duckdb
+name: DuckDB
+purpose: An analytical database inside your own process
+website: https://duckdb.org/
+docs: https://duckdb.org/docs/current/
+repository: https://github.com/duckdb/duckdb
+provides: [data-store, dataframe]
+works_with: [ducklake, iceberg, jupyterlab, marimo, pandas, polars, postgresql, scikit-learn, sqlite, streamlit,
+  uv]
+interfaces: [SQL, Python]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: Made for analysis, without a server to maintain
+con: Runs SQL with all the rights of the user who runs it
+search_terms: [analytics database, OLAP, in-process]
+sources:
+- url: https://github.com/duckdb/duckdb/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://duckdb.org/why_duckdb
+  accessed: '2026-12-23'
+  shows:
+    purpose: An in-process database, a good fit for analytical workloads
+    effort_to_run: There is no server software to install, update and maintain
+    hosting: Runs on Linux, macOS and Windows, in browsers and on phones
+    pro: No server to maintain, and made for analysis
+- url: https://github.com/duckdb/duckdb
+  accessed: '2026-12-23'
+  shows:
+    interfaces: SQL, with a command line and clients for Python, R, Java and more
+    iceberg: Works with Iceberg tables
+    ducklake: Works with DuckLake
+    sqlite: Attaches a SQLite database and queries it in place
+    postgresql: Attaches a PostgreSQL database and queries it in place
+    data-store: A database
+    dataframe: Reads files such as CSV and Parquet directly
+- url: https://duckdb.org/docs/2.0/guides/python/jupyter
+  accessed: '2026-12-23'
+  shows:
+    jupyterlab: Can be used directly in Jupyter notebooks
+- url: https://duckdb.org/docs/2.0/guides/python/polars
+  accessed: '2026-12-23'
+  shows:
+    polars: Reads Polars dataframes and returns results as Polars
+- url: https://duckdb.org/docs/2.0/guides/python/sql_on_pandas
+  accessed: '2026-12-23'
+  shows:
+    pandas: Queries pandas dataframes as if they were tables
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/working_with_data/sql.md
+  accessed: '2026-12-23'
+  shows:
+    marimo: SQL cells run on DuckDB
+- url: https://duckdb.org/2025/05/16/scikit-learn-duckdb
+  accessed: '2026-12-28'
+  shows:
+    scikit-learn: A DuckDB article uses it for the data and scikit-learn for the model
+- url: https://duckdb.org/2025/03/28/using-duckdb-in-streamlit
+  accessed: '2026-12-28'
+  shows:
+    streamlit: A DuckDB article shows how to use it in Streamlit
+- url: https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview
+  accessed: '2026-12-28'
+  shows:
+    con: SQL runs with the full privileges of the user running it, so untrusted SQL needs a sandbox
+- url: https://duckdb.org/docs/2.0/clients/cli/agent_mode
+  accessed: '2026-12-28'
+  shows:
+    uv: uv can run the DuckDB command line without installing it

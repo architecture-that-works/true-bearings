@@ -1,0 +1,47 @@
+id: streamlit
+name: Streamlit
+purpose: Turns a Python script into a web app
+website: https://streamlit.io/
+docs: https://docs.streamlit.io/
+repository: https://github.com/streamlit/streamlit
+provides: [app]
+interfaces: [Python, web interface]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free
+effort_to_run: medium
+pro: The calculation and the interface are written in the same Python
+con: Reruns the whole script when a user changes something, and its machine must be large enough for all users at
+  once
+search_terms: [data app, demo, dashboard]
+sources:
+- url: https://github.com/streamlit/streamlit/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://github.com/streamlit/streamlit
+  accessed: '2026-12-28'
+  shows:
+    purpose: Turns data scripts into shareable web apps
+    app: A web app written in Python
+    interfaces: Written in Python, shown in the browser
+    cost_model: Open source and free
+    pro: The computation and the interface are the same Python
+- url: https://docs.streamlit.io/get-started/fundamentals/main-concepts
+  accessed: '2026-12-23'
+  shows:
+    con: Reruns the whole script when a user changes something
+    effort_to_run: One command starts a server for the app
+- url: https://docs.streamlit.io/develop/concepts/architecture/architecture
+  accessed: '2026-12-23'
+  shows:
+    con: The machine must be large enough for all users at the same time
+- url: https://github.com/streamlit/docs/blob/main/content/develop/tutorials/databases/postgresql.md
+  accessed: '2026-12-23'
+  shows:
+    postgresql: Has a tutorial for connecting to PostgreSQL
+- url: https://github.com/streamlit/docs/blob/main/content/deploy/tutorials/docker.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Describes Docker deployment on a corporate network and in the cloud
+works_with: [postgresql]

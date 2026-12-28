@@ -1,0 +1,44 @@
+id: microsoft-agent-framework
+name: Microsoft Agent Framework
+purpose: Builds agents and multi-agent workflows in Python or .NET
+website: https://learn.microsoft.com/en-us/agent-framework/
+docs: https://learn.microsoft.com/en-us/agent-framework/overview/
+repository: https://github.com/microsoft/agent-framework
+provides: [agent-framework]
+works_with: [microsoft-foundry, ollama, opentelemetry, postgresql]
+interfaces: [Python, .NET]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: The direct successor of Semantic Kernel and AutoGen, by the same teams
+con: Support for Go is still in preview, and the vector store packages are alpha or beta
+search_terms: [Semantic Kernel, AutoGen, dotnet agents]
+sources:
+- url: https://github.com/microsoft/agent-framework/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://learn.microsoft.com/en-us/agent-framework/overview/
+  accessed: '2026-12-28'
+  shows:
+    purpose: Builds AI agents and multi-agent workflows in .NET, Python and Go
+    agent-framework: An agent framework with workflows
+    interfaces: .NET and Python, with Go in public preview
+    pro: The direct successor of Semantic Kernel and AutoGen, by the same teams
+    ollama: Supports models from Ollama
+    con: Agent Framework for Go is in public preview
+- url: https://github.com/microsoft/agent-framework
+  accessed: '2026-12-28'
+  shows:
+    effort_to_run: Python and .NET packages; there is no service to run
+    opentelemetry: Has OpenTelemetry built in
+    hosting: Has samples for local development and for deployment in the cloud
+- url: https://learn.microsoft.com/azure/foundry/agents/overview
+  accessed: '2026-12-23'
+  shows:
+    microsoft-foundry: 'Microsoft Foundry: hosts agents built with Microsoft Agent Framework'
+- url: https://devblogs.microsoft.com/agent-framework/vector-stores-in-python-agent-framework-familiar-foundations-streamlined-for-agents/
+  accessed: '2026-12-28'
+  shows:
+    postgresql: Lists PostgreSQL with pgvector as a vector store; the packages are alpha or beta
+    con: The vector store packages are alpha or beta

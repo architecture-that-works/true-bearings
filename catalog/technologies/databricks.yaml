@@ -1,0 +1,124 @@
+id: databricks
+name: Databricks
+purpose: A managed platform for data, machine learning and agents
+website: https://www.databricks.com/
+docs: https://docs.databricks.com/
+provides: [runtime, notebook, data-store, dataframe, lakehouse, ingestion, orchestration, machine-learning, experiment-tracking,
+  tracing, data-catalog, model-access, agent-state, retrieval, delivery]
+works_with: [dbt, delta-lake, dlt, entra-id, github-actions, iceberg, jupyterlab, langgraph, mcp, mlflow,
+  postgresql, power-bi, pydantic-ai, pytorch, scikit-learn, spark, unity-catalog]
+interfaces: [REST, SQL, Python, JDBC]
+licence: commercial
+hosting: [cloud]
+cost_model: usage-based
+effort_to_run: low
+pro: One platform for data, analytics and AI. Notebooks use the Jupyter format by default
+con: Every workload is billed by use
+search_terms: [lakehouse platform, Lakeflow, Agent Bricks, Azure Databricks, managed platform]
+sources:
+- url: https://docs.databricks.com/aws/en/introduction/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A unified platform for building, deploying, sharing and maintaining data, analytics and AI solutions
+    hosting: Works with storage and security in your cloud account
+    effort_to_run: Databricks manages and deploys the cloud infrastructure; you manage permissions and compute settings
+    interfaces: Web interfaces, an SQL editor, and notebooks in Python, R, Scala and SQL
+- url: https://docs.databricks.com/aws/en/reference/api
+  accessed: '2026-12-23'
+  shows:
+    interfaces: Offers a REST API, a command line and SDKs for Python, R, Java and Go
+- url: https://www.databricks.com/product/pricing
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Pay as you go without up-front costs, measured in Databricks Units
+    con: Every workload is billed by use
+- url: https://learn.microsoft.com/azure/databricks/dev-tools/databricks-connect/python/jupyterlab
+  accessed: '2026-12-23'
+  shows:
+    jupyterlab: JupyterLab runs Spark work on Databricks through Databricks Connect
+- url: https://docs.getdbt.com/docs/supported-data-platforms
+  accessed: '2026-12-23'
+  shows:
+    dbt: 'dbt: generally available for Databricks'
+- url: https://dlthub.com/docs/dlt-ecosystem/destinations/
+  accessed: '2026-12-23'
+  shows:
+    dlt: 'dlt: loads data into Databricks'
+- url: https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/github
+  accessed: '2026-12-23'
+  shows:
+    github-actions: Databricks publishes its own GitHub Actions, in public preview
+- url: https://learn.microsoft.com/en-us/azure/databricks/partners/bi/power-bi
+  accessed: '2026-12-23'
+  shows:
+    power-bi: Power BI connects to Databricks clusters and SQL warehouses
+- url: https://learn.microsoft.com/en-us/azure/databricks/iceberg/
+  accessed: '2026-12-23'
+  shows:
+    iceberg: Supports Iceberg tables in versions 1, 2 and 3
+- url: https://learn.microsoft.com/en-us/azure/databricks/introduction/
+  accessed: '2026-12-23'
+  shows:
+    mlflow: Includes the MLflow tracking service
+    spark: Built on Spark
+    delta-lake: Combines Spark with Delta Lake
+    unity-catalog: Uses Unity Catalog for governance
+    notebook: SQL users query data in notebooks
+    lakehouse: Uses a data lakehouse
+    ingestion: Offers tools for data ingestion, such as Auto Loader
+    orchestration: Jobs schedule notebooks, SQL queries and other code
+    machine-learning: Offers tools for data scientists and machine learning engineers
+    experiment-tracking: Includes the MLflow tracking service
+    data-catalog: Unity Catalog governs the data in the lakehouse
+    model-access: AI functions reach language models from SQL
+    dataframe: Combines Spark with Delta Lake
+    data-store: SQL warehouses run queries on stored data
+    hosting: Azure Databricks works with storage and security in your cloud account
+    pro: One platform to build, deploy, share and maintain data, analytics and AI solutions
+- url: https://learn.microsoft.com/en-us/azure/databricks/machine-learning/
+  accessed: '2026-12-23'
+  shows:
+    scikit-learn: The machine learning runtime comes with scikit-learn
+- url: https://learn.microsoft.com/en-us/azure/databricks/generative-ai/agent-framework/author-agent
+  accessed: '2026-12-23'
+  shows:
+    langgraph: Has an app template for LangGraph agents
+    runtime: Runs agents on Databricks Apps
+    tracing: Traces agents with MLflow
+- url: https://learn.microsoft.com/en-us/azure/databricks/generative-ai/mcp/
+  accessed: '2026-12-23'
+  shows:
+    mcp: Governs access to MCP servers through Unity Catalog permissions
+- url: https://learn.microsoft.com/en-us/azure/databricks/machine-learning/train-model/pytorch
+  accessed: '2026-12-23'
+  shows:
+    pytorch: Has a guide for PyTorch
+- url: https://learn.microsoft.com/en-us/azure/databricks/oltp/
+  accessed: '2026-12-23'
+  shows:
+    postgresql: Offers Lakebase, a managed PostgreSQL database
+    agent-state: Lakebase can store the state of agents
+- url: https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/
+  accessed: '2026-12-23'
+  shows:
+    delivery: A bundle defines how a project is structured, tested and deployed
+- url: https://learn.microsoft.com/en-us/azure/databricks/ai-search/ai-search
+  accessed: '2026-12-23'
+  shows:
+    retrieval: AI Search supports vector and hybrid search
+- url: https://learn.microsoft.com/en-us/azure/databricks/notebooks/notebook-format
+  accessed: '2026-12-23'
+  shows:
+    pro: Notebooks are created in Jupyter format by default
+- url: https://www.databricks.com/legal/mcsa
+  accessed: '2026-12-28'
+  shows:
+    licence: A customer agreement with Databricks governs the use of its services
+- url: https://learn.microsoft.com/en-us/azure/databricks/admin/users-groups/scim/
+  accessed: '2026-12-28'
+  shows:
+    entra-id: Syncs users and groups from Entra ID
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/integrations/pydantic-ai
+  accessed: '2026-12-28'
+  shows:
+    pydantic-ai: Traces Pydantic AI agents with MLflow

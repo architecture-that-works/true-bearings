@@ -1,0 +1,57 @@
+id: dbt
+name: dbt
+purpose: Builds and tests tables with SQL in version control
+website: https://www.getdbt.com/
+docs: https://docs.getdbt.com/docs/introduction
+repository: https://github.com/dbt-labs/dbt-core
+provides: [transformation, data-quality]
+works_with: [duckdb, ducklake, github-actions, postgresql, spark]
+interfaces: [SQL, command line]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free core, with a paid platform
+effort_to_run: low
+pro: Tests and documentation come from the same code
+con: Now one company with Fivetran
+search_terms: [data build tool, SQL models, analytics engineering]
+sources:
+- url: https://github.com/dbt-labs/dbt-core/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://www.getdbt.com/blog/fivetran-and-dbt-are-one-company-now-here-s-what-that-means
+  accessed: '2026-12-23'
+  shows:
+    con: Fivetran and dbt are now one company
+- url: https://docs.getdbt.com/docs/introduction
+  accessed: '2026-12-23'
+  shows:
+    purpose: Transforms raw warehouse data into data products with SQL select statements
+    interfaces: SQL, from the command line, an editor or the dbt platform
+    cost_model: Free to use; the dbt platform has a free plan and paid plans
+    hosting: Runs locally from the command line or on the managed dbt platform
+    pro: Tests and documentation come from the same code
+    transformation: Transforms data with SQL select statements
+    data-quality: Runs data tests
+- url: https://github.com/dbt-labs/dbt-core
+  accessed: '2026-12-23'
+  shows:
+    licence: The source is Apache 2.0; the dbt distribution with extra features has its own product licence
+    effort_to_run: Version 2 is one self-contained program without a Python runtime
+- url: https://docs.getdbt.com/docs/supported-data-platforms
+  accessed: '2026-12-23'
+  shows:
+    duckdb: Generally available for DuckDB, from the command line
+    spark: In public preview for Spark, from the command line
+- url: https://github.com/duckdb/dbt-duckdb
+  accessed: '2026-12-28'
+  shows:
+    ducklake: The dbt-duckdb adapter can use a DuckLake
+- url: https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/docs/docs/local/connect-data-platform/postgres-setup.md
+  accessed: '2026-12-28'
+  shows:
+    postgresql: Has a setup guide for PostgreSQL with dbt version 1
+- url: https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/docs/guides/custom-cicd-pipelines.md
+  accessed: '2026-12-28'
+  shows:
+    github-actions: A guide starts dbt jobs from a pipeline on GitHub, through the API of the dbt platform

@@ -1,0 +1,50 @@
+id: pydantic-ai
+name: Pydantic AI
+purpose: Builds agents as typed Python code
+website: https://pydantic.dev/pydantic-ai
+docs: https://pydantic.dev/docs/ai/overview/
+repository: https://github.com/pydantic/pydantic-ai
+provides: [agent-framework]
+works_with: [microsoft-foundry, sqlite, vllm]
+interfaces: [Python]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+cost_model: free
+effort_to_run: low
+pro: Every package is MIT licensed, without an enterprise version
+con: Surviving crashes takes a separate engine, such as Temporal, DBOS or Prefect
+search_terms: [typed agents, structured output]
+sources:
+- url: https://github.com/pydantic/pydantic-ai/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/pydantic-ai.yaml
+  accessed: '2026-12-23'
+  shows:
+    pro: Every package is MIT licensed, without an enterprise version
+    cost_model: Every package is MIT licensed; the observability platform Logfire is sold separately
+- url: https://pydantic.dev/docs/ai/overview/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A typed Python SDK for building agents
+    agent-framework: An agent framework with a typed agent loop
+    interfaces: A Python SDK
+    effort_to_run: A Python package, installed with pip
+- url: https://pydantic.dev/docs/ai/models/overview/
+  accessed: '2026-12-23'
+  shows:
+    vllm: Lists vLLM as a model provider
+    microsoft-foundry: Lists Microsoft Foundry as a model provider
+- url: https://pydantic.dev/docs/ai/harness/step-persistence/
+  accessed: '2026-12-23'
+  shows:
+    sqlite: The Pydantic AI Harness can store the steps of an agent in SQLite
+- url: https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/
+  accessed: '2026-12-23'
+  shows:
+    con: Surviving crashes takes a separate engine, such as Temporal, DBOS or Prefect
+- url: https://github.com/pydantic/pydantic-ai/blob/main/pyproject.toml
+  accessed: '2026-12-28'
+  shows:
+    hosting: The package is marked as independent of the operating system

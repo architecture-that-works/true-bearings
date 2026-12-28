@@ -1,0 +1,46 @@
+id: airflow
+name: Apache Airflow
+purpose: Schedules and monitors workflows
+website: https://airflow.apache.org/
+docs: https://airflow.apache.org/docs/apache-airflow/stable/
+repository: https://github.com/apache/airflow
+provides: [orchestration]
+works_with: [databricks, dbt, dlt, kubernetes, postgresql, spark]
+interfaces: [Python, REST, web interface]
+licence: Apache-2.0
+hosting: [on-premises, cloud]
+effort_to_run: high
+pro: Comes with many built-in operators, and can be extended
+con: Needs at least a scheduler, a Dag processor, an API server and a database
+search_terms: [scheduler, DAG, workflow]
+sources:
+- url: https://github.com/apache/airflow/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html
+  accessed: '2026-12-23'
+  shows:
+    interfaces: The API server serves a REST API and a web interface, and all components are Python applications
+    con: A minimal install needs a scheduler, a Dag processor, an API server and a metadata database
+    purpose: A platform to build and run workflows
+    effort_to_run: A minimal install needs a scheduler, a Dag processor, an API server and a metadata database
+    hosting: Runs on one machine for simple setups, or spread over several, with a Helm chart for Kubernetes
+- url: https://github.com/apache/airflow
+  accessed: '2026-12-28'
+  shows:
+    purpose: A platform to author, schedule and monitor workflows
+    orchestration: 'Orchestration: schedules tasks and follows the dependencies between them'
+    pro: Includes a wide range of built-in operators and can be extended
+- url: https://airflow.apache.org/docs/
+  accessed: '2026-12-23'
+  shows:
+    databricks: Has a provider package for Databricks
+    dbt: Has a provider package for dbt Cloud
+    spark: Has a provider package for Spark
+    postgresql: Has a provider package for PostgreSQL
+    kubernetes: Has a provider package for Kubernetes
+- url: https://github.com/dlt-hub/dlt/blob/devel/docs/website/docs/walkthroughs/deploy-a-pipeline/deploy-with-airflow-composer.md
+  accessed: '2026-12-28'
+  shows:
+    dlt: 'dlt: has a guide for deploying a pipeline with Airflow'

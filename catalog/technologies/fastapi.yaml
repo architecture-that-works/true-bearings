@@ -1,0 +1,56 @@
+id: fastapi
+name: FastAPI
+purpose: Builds web APIs in Python
+website: https://fastapi.tiangolo.com/
+docs: https://fastapi.tiangolo.com/
+repository: https://github.com/fastapi/fastapi
+provides: [app]
+works_with: [kubernetes, langgraph, microsoft-agent-framework, opentelemetry, postgresql, pydantic-ai, sqlite, traefik]
+interfaces: [REST, OpenAPI]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: medium
+pro: Generates interactive API documentation from the code
+con: HTTPS, restarts and replication are left to other components
+search_terms: [API, model serving, REST]
+sources:
+- url: https://github.com/fastapi/fastapi/blob/master/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://github.com/fastapi/fastapi
+  accessed: '2026-12-28'
+  shows:
+    purpose: A web framework for building APIs with Python
+    app: An app that other systems call as an API
+    interfaces: Based on OpenAPI and JSON Schema, with generated documentation
+    pro: Generates interactive API documentation automatically
+- url: https://fastapi.tiangolo.com/deployment/concepts/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: One server process must always be running
+    hosting: Runs on a cloud server or virtual machine, with Docker, Compose or Kubernetes
+    con: HTTPS, restarts and replication are left to other components
+    traefik: Names Traefik to handle HTTPS
+    kubernetes: Names Kubernetes to keep it running
+- url: https://github.com/langchain-ai/docs/blob/main/src/langsmith/custom-routes.mdx
+  accessed: '2026-12-28'
+  shows:
+    langgraph: 'LangGraph: its Agent Server can be extended with a FastAPI app'
+- url: https://learn.microsoft.com/en-us/agent-framework/integrations/ag-ui/getting-started
+  accessed: '2026-12-28'
+  shows:
+    microsoft-agent-framework: 'Microsoft Agent Framework: its AG-UI server uses FastAPI'
+- url: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-fastapi
+  accessed: '2026-12-28'
+  shows:
+    opentelemetry: 'OpenTelemetry: has a package that instruments FastAPI'
+- url: https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/sql-databases.md
+  accessed: '2026-12-28'
+  shows:
+    postgresql: The tutorial names PostgreSQL for production
+    sqlite: The tutorial uses SQLite
+- url: https://github.com/pydantic/pydantic-ai/blob/main/docs/ui/overview.md
+  accessed: '2026-12-28'
+  shows:
+    pydantic-ai: 'Pydantic AI: can serve an agent to a chat interface from FastAPI'

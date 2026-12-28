@@ -1,0 +1,59 @@
+id: postgresql
+name: PostgreSQL with pgvector
+purpose: A general database, with vector search through pgvector
+website: https://www.postgresql.org/
+docs: https://www.postgresql.org/docs/current/
+repository: https://github.com/postgres/postgres
+provides: [data-store, agent-state, retrieval]
+works_with: [power-bi, pydantic-ai, zitadel]
+interfaces: [SQL, JDBC, Python]
+licence: PostgreSQL
+hosting: [laptop, on-premises, cloud]
+cost_model: free, or managed by a cloud
+effort_to_run: medium
+pro: Combines relational data and vector search in one database
+con: pgvector can index vectors of up to 2,000 dimensions in its standard type
+search_terms: [Postgres, pgvector, relational database, Lakebase]
+sources:
+- url: https://github.com/postgres/postgres/blob/master/COPYRIGHT
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is PostgreSQL
+- url: https://docs.langchain.com/oss/python/langgraph/checkpointers
+  accessed: '2026-12-23'
+  shows:
+    agent-state: Stores LangGraph checkpoints, for production
+- url: https://www.postgresql.org/docs/current/intro-whatis.html
+  accessed: '2026-12-23'
+  shows:
+    purpose: An open source object-relational database
+    interfaces: Supports a large part of the SQL standard
+    cost_model: Can be used, changed and distributed free of charge for any purpose
+    data-store: A relational database
+- url: https://www.postgresql.org/docs/current/tutorial-arch.html
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: One server process manages the files and accepts connections
+- url: https://github.com/pgvector/pgvector
+  accessed: '2026-12-28'
+  shows:
+    purpose: pgvector adds vector similarity search
+    retrieval: The pgvector extension searches vectors stored with the rest of your data
+    pro: Vectors are stored with the rest of your data
+    con: An index on the vector type supports up to 2,000 dimensions
+- url: https://pydantic.dev/docs/ai/harness/step-persistence/
+  accessed: '2026-12-23'
+  shows:
+    pydantic-ai: 'Pydantic AI: the Pydantic AI Harness can store the steps of an agent in PostgreSQL'
+- url: https://zitadel.com/docs/self-hosting/deploy/overview
+  accessed: '2026-12-23'
+  shows:
+    zitadel: 'Zitadel: needs PostgreSQL'
+- url: https://www.postgresql.org/download/
+  accessed: '2026-12-28'
+  shows:
+    hosting: Packages for Linux, macOS, Windows and BSD
+- url: https://learn.microsoft.com/en-us/power-query/connectors/postgresql
+  accessed: '2026-12-28'
+  shows:
+    power-bi: 'Power BI: has a connector for PostgreSQL'

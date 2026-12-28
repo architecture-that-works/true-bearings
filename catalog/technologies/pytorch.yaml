@@ -1,0 +1,45 @@
+id: pytorch
+name: PyTorch
+purpose: Deep learning framework
+website: https://pytorch.org/
+docs: https://docs.pytorch.org/docs/stable/
+repository: https://github.com/pytorch/pytorch
+provides: [machine-learning]
+works_with: [vllm]
+interfaces: [Python]
+licence: BSD-3-Clause
+hosting: [laptop, on-premises, cloud]
+cost_model: free, you pay for GPUs
+effort_to_run: low
+pro: Can use a GPU to speed up its calculations
+con: Results are not guaranteed to be the same across versions and platforms
+search_terms: [deep learning, neural network]
+sources:
+- url: https://github.com/pytorch/pytorch/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is BSD-3-Clause
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/pytorch.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: No paid, enterprise or hosted version
+- url: https://github.com/pytorch/pytorch
+  accessed: '2026-12-28'
+  shows:
+    purpose: A Python package for tensors and deep neural networks
+    machine-learning: Machine learning with deep neural networks
+    interfaces: A Python package
+    effort_to_run: A Python package; a GPU speeds it up
+    pro: Tensor computation with GPU acceleration
+- url: https://pytorch.org/get-started/locally/
+  accessed: '2026-12-28'
+  shows:
+    hosting: Installs on Linux, Mac and Windows, with or without a GPU
+- url: https://github.com/vllm-project/vllm/blob/main/pyproject.toml
+  accessed: '2026-12-28'
+  shows:
+    vllm: 'vLLM: is built on PyTorch'
+- url: https://docs.pytorch.org/docs/2.16/notes/randomness.html
+  accessed: '2026-12-28'
+  shows:
+    con: Completely reproducible results are not guaranteed across releases or platforms

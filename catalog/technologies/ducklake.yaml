@@ -1,0 +1,44 @@
+id: ducklake
+name: DuckLake
+purpose: Lakehouse tables with the catalog in a normal database
+website: https://ducklake.select/
+docs: https://ducklake.select/docs/stable/
+repository: https://github.com/duckdb/ducklake
+provides: [lakehouse, data-catalog]
+needs: [duckdb]
+works_with: [marimo, polars, postgresql, sqlite]
+licence: MIT
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: On one machine the catalog is a file, without a server
+con: Clients other than DuckDB differ in maturity
+search_terms: [lakehouse, table format, duck lake]
+sources:
+- url: https://github.com/duckdb/ducklake/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is MIT
+- url: https://ducklake.select/docs/stable/
+  accessed: '2026-12-23'
+  shows:
+    purpose: 'A lightweight lakehouse: files with a catalog in a database'
+    duckdb: The reference implementation is a DuckDB extension; there are clients for other engines
+    con: Clients exist for DataFusion, Spark, Trino and PostgreSQL, but at different levels of maturity
+    lakehouse: Lakehouse tables with time travel, partitioning and schema evolution
+    data-catalog: Keeps the catalog of its tables in a database
+- url: https://ducklake.select/docs/stable/duckdb/usage/choosing_a_catalog_database
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: On one machine a DuckDB or SQLite file is enough; a shared setup needs PostgreSQL
+    hosting: Ranges from one local client to remote clients that share a database
+    pro: On one machine the catalog is a file, without a server
+    postgresql: PostgreSQL 12 or later can hold the catalog for several users
+    sqlite: SQLite can hold the catalog for several local clients
+- url: https://github.com/srdp-hub/srdp/blob/main/docs/adr/0003-data-catalog-lineage-and-observability.md
+  accessed: '2026-12-28'
+  shows:
+    polars: In SRDP, results made with Polars are stored in DuckLake
+- url: https://github.com/srdp-hub/srdp/blob/main/projects/cbs-example/notebooks/app.py
+  accessed: '2026-12-28'
+  shows:
+    marimo: An SRDP example reads DuckLake in a marimo notebook

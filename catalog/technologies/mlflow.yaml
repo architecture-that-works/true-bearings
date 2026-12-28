@@ -1,0 +1,54 @@
+id: mlflow
+name: MLflow
+purpose: Tracks experiments, models and agent runs
+website: https://mlflow.org/
+docs: https://mlflow.org/docs/latest/
+repository: https://github.com/mlflow/mlflow
+provides: [experiment-tracking, tracing]
+works_with: [microsoft-agent-framework, ollama, opentelemetry, postgresql, pydantic-ai, pytorch, scikit-learn, sqlite]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+cost_model: free, or managed by Databricks
+effort_to_run: low
+pro: Covers machine learning models and agents in one tool
+con: Login on its server is something you switch on yourself
+search_terms: [experiment tracking, model registry, LLM tracing]
+sources:
+- url: https://github.com/mlflow/mlflow/blob/master/LICENSE.txt
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://github.com/currentai-org/os-ai-map/blob/main/sources/scores/mlflow.yaml
+  accessed: '2026-12-23'
+  shows:
+    cost_model: Fully open source; Databricks sells hosting beside it
+- url: https://github.com/mlflow/mlflow
+  accessed: '2026-12-23'
+  shows:
+    purpose: A platform for agents, language models and machine learning models
+    hosting: Can be self-hosted with Docker, Kubernetes or any cloud
+    pro: Covers machine learning models and agents in one tool
+- url: https://mlflow.org/docs/latest/self-hosting/architecture/overview/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: 'Local use needs no server: runs are written to a folder. A team adds a tracking server'
+    postgresql: Can keep its data in PostgreSQL
+    sqlite: Can keep its data in SQLite
+    experiment-tracking: Records the data and files of each run
+- url: https://mlflow.org/docs/latest/genai/tracing/integrations/
+  accessed: '2026-12-23'
+  shows:
+    pydantic-ai: Traces Pydantic AI
+    microsoft-agent-framework: Traces Microsoft Agent Framework
+    ollama: Traces Ollama
+    opentelemetry: Lists OpenTelemetry as an integration
+    tracing: Traces agent frameworks and model providers
+- url: https://mlflow.org/docs/latest/ml/
+  accessed: '2026-12-23'
+  shows:
+    pytorch: Lists PyTorch as an integration
+    scikit-learn: Names scikit-learn models as a use
+- url: https://github.com/mlflow/mlflow/blob/master/docs/docs/self-hosting/security/basic-http-auth.mdx
+  accessed: '2026-12-28'
+  shows:
+    con: Login applies once authentication is enabled with a start option

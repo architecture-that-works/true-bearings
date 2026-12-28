@@ -1,0 +1,49 @@
+id: iceberg
+name: Apache Iceberg
+purpose: Lakehouse table format shared by many engines
+website: https://iceberg.apache.org/
+docs: https://iceberg.apache.org/docs/latest/
+repository: https://github.com/apache/iceberg
+provides: [lakehouse]
+works_with: [polars, spark, unity-catalog]
+interfaces: [Spark, Python, SQL, REST]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: medium
+pro: Works with many engines, such as Spark, Trino and Flink
+con: Needs a catalog to create, rename and find tables
+search_terms: [table format, open table format]
+sources:
+- url: https://github.com/apache/iceberg/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://iceberg.apache.org/docs/latest/
+  accessed: '2026-12-23'
+  shows:
+    purpose: An open table format for huge analytic datasets
+    lakehouse: 'Lakehouse: adds tables to compute engines'
+    interfaces: Used through engines such as Spark, Trino and Flink, and a REST catalog
+    pro: Works with Spark, Trino, PrestoDB, Flink, Hive and Impala
+    spark: Adds tables to Spark
+- url: https://iceberg.apache.org/terms/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: The first step is almost always setting up a catalog, which tracks the tables
+    con: Needs a catalog to create, rename and find tables
+- url: https://unitycatalog.io/docs/
+  accessed: '2026-12-23'
+  shows:
+    unity-catalog: 'Unity Catalog: works with Iceberg'
+- url: https://github.com/apache/iceberg/blob/main/site/docs/spark-quickstart.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: The quickstart runs on one machine with Docker Compose
+- url: https://github.com/apache/iceberg/blob/main/docs/docs/aws.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Has a guide for running on AWS
+- url: https://github.com/apache/iceberg-python/blob/main/mkdocs/docs/index.md
+  accessed: '2026-12-28'
+  shows:
+    polars: Its Python library has an option for Polars

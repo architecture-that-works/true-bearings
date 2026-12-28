@@ -1,0 +1,62 @@
+id: jupyterlab
+name: JupyterLab
+purpose: A notebook in the browser, from Project Jupyter
+website: https://jupyter.org/
+docs: https://jupyterlab.readthedocs.io/en/stable/
+repository: https://github.com/jupyterlab/jupyterlab
+provides: [notebook]
+works_with: [mlflow, pandas, polars, pytorch, scikit-learn, spark, sqlite, uv]
+interfaces: [Python, web interface]
+licence: BSD-3-Clause
+hosting: [laptop, on-premises, cloud]
+effort_to_run: low
+pro: Can run Spark work on Databricks from your own machine
+con: Notebooks are stored as JSON, which line-based compare tools do not handle well
+search_terms: [Jupyter, ipynb, notebook]
+sources:
+- url: https://github.com/jupyterlab/jupyterlab/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is BSD-3-Clause
+- url: https://learn.microsoft.com/azure/databricks/dev-tools/databricks-connect/python/jupyterlab
+  accessed: '2026-12-23'
+  shows:
+    pro: Can run Spark work on Databricks from your own machine
+- url: https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html
+  accessed: '2026-12-23'
+  shows:
+    purpose: The web-based user interface of Project Jupyter
+    notebook: 'Notebook: uses the same notebook format as the classic Jupyter Notebook'
+    interfaces: A web interface; code runs in any Jupyter kernel, such as Python or R
+- url: https://docs.astral.sh/uv/guides/integration/jupyter/
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: One command starts it on your own machine
+    uv: 'uv: starts JupyterLab for a project'
+- url: https://github.com/jupyterlab/jupyterlab/blob/main/docs/source/getting_started/installation.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: Is installed with pip or conda, or as a desktop application
+- url: https://github.com/jupyter/docker-stacks/blob/main/docs/using/selecting.md
+  accessed: '2026-12-28'
+  shows:
+    pandas: An official Jupyter image contains pandas
+    scikit-learn: An official Jupyter image contains scikit-learn
+    pytorch: An official Jupyter image contains PyTorch
+    spark: An official Jupyter image contains Spark
+- url: https://github.com/mlflow/mlflow/blob/master/docs/docs/genai/tracing/observe-with-traces/ui.mdx
+  accessed: '2026-12-28'
+  shows:
+    mlflow: 'MLflow: shows traces inside Jupyter notebooks'
+- url: https://github.com/pola-rs/polars/blob/main/py-polars/src/polars/dataframe/frame.py
+  accessed: '2026-12-28'
+  shows:
+    polars: 'Polars: formats its tables for display in Jupyter notebooks'
+- url: https://github.com/catherinedevlin/ipython-sql
+  accessed: '2026-12-28'
+  shows:
+    sqlite: The ipython-sql extension queries SQLite from a notebook
+- url: https://github.com/jupyter/nbdime/blob/master/docs/source/index.rst
+  accessed: '2026-12-28'
+  shows:
+    con: Notebooks are JSON files, and line-based diff and merge tools do not handle their structure well

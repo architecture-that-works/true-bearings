@@ -1,0 +1,48 @@
+id: opentelemetry
+name: OpenTelemetry
+purpose: A standard for traces, metrics and logs
+website: https://opentelemetry.io/
+docs: https://opentelemetry.io/docs/
+repository: https://github.com/open-telemetry/opentelemetry-collector
+provides: [monitoring]
+works_with: [pydantic-ai, vllm]
+interfaces: [OpenTelemetry]
+licence: Apache-2.0
+hosting: [laptop, on-premises, cloud]
+effort_to_run: medium
+pro: Independent of vendors and tools. CNCF graduated
+con: 'Not a backend: storage and display are left to other tools'
+search_terms: [OTel, observability, traces]
+sources:
+- url: https://github.com/open-telemetry/opentelemetry-collector/blob/main/LICENSE
+  accessed: '2026-12-23'
+  shows:
+    licence: The licence text is Apache-2.0
+- url: https://landscape.cncf.io/
+  accessed: '2026-12-23'
+  shows:
+    pro: A graduated CNCF project since May 2026
+- url: https://opentelemetry.io/docs/what-is-opentelemetry/
+  accessed: '2026-12-23'
+  shows:
+    purpose: A framework and toolkit to create, collect and export traces, metrics and logs
+    monitoring: 'Monitoring data: traces, metrics and logs, but no storage or display'
+    con: 'Not a backend: storage and display are left to other tools'
+    pro: Independent of vendors and tools
+- url: https://github.com/open-telemetry/opentelemetry-collector
+  accessed: '2026-12-23'
+  shows:
+    effort_to_run: One collector receives, processes and exports the data
+    interfaces: Receives and exports telemetry in several open formats
+- url: https://pydantic.dev/docs/ai/overview/
+  accessed: '2026-12-23'
+  shows:
+    pydantic-ai: 'Pydantic AI: sends standard OpenTelemetry data'
+- url: https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/docs/collector/quick-start.md
+  accessed: '2026-12-28'
+  shows:
+    hosting: The collector runs with Docker, as a program or on Kubernetes
+- url: https://github.com/vllm-project/vllm/tree/main/examples/observability/opentelemetry
+  accessed: '2026-12-28'
+  shows:
+    vllm: 'vLLM: comes with the OpenTelemetry packages'
