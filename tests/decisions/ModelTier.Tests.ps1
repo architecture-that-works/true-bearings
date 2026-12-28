@@ -1,0 +1,145 @@
+#Requires -Version 7.0
+<#
+    Decision table — which model a task runs on: the task's tier (TaskTiers), then that
+    tier's model in the row of the engine the Engine setting names (Engines), and the
+    missing value that stops a run, naming the key to fill, instead of falling back to
+    another model. Each row starts the engine call for one task against the stand-in CLI
+    (tests/fakes/Cli.ps1) and asserts the model it was started with, or the error.
+
+    The expected model is read from the engine settings table (lib/EngineConfig.ps1) — the one place
+    it is written — never copied here.
+
+    Then: the estimate on the board chooses the implement task (ImplementLarge from
+    ImplementLargeFrom story points, ImplementSmall below it and with no estimate): each
+    row calls the decision, Get-ImplementTask, in the module's scope on the estimate. The
+    Build journey's merged case carries a board estimate to ImplementLarge end to end.
+#>
+
+BeforeAll {
+    . (Join-Path $PSScriptRoot '../journeys/Journey.ps1')
+
+    # Runs -Body with the engine setting -Name changed by -Change (a scriptblock over a
+    # copy), then puts the setting back.
+    function Use-ChangedSetting {
+        param([string]$Name, [scriptblock]$Change, [scriptblock]$Body)
+        $saved = Get-EngineSetting -Name $Name
+        $copy = if ($saved -is [hashtable]) { $saved.Clone() } else { $saved }
+        try {
+            Set-EngineSetting -Name $Name -Value (& $Change $copy)
+            & $Body
+        } finally {
+            Set-EngineSetting -Name $Name -Value $saved
+        }
+    }
+}
+
+Describe 'Decision: the model of a task' {
+    BeforeEach {
+        $script:repo = Start-Journey -Name "Decision: $($____Pester.CurrentTest.Name)" -RealEngine -NoRepo
+        $null = New-FakeCli -Attempts @(@{ Result = @{ subtype = 'success'; result = 'ok' } })
+        Install-FakeCli
+    }
+    AfterEach {
+        Remove-FakeCli
+        Stop-Journey $script:repo
+    }
+
+    # One row over every task of TaskTiers: the task list is read from the engine settings table.
+    It 'every task runs on its tier''s model' {
+        $engine = Get-EngineSetting -Name Engine
+        $tiers  = Get-EngineSetting -Name TaskTiers
+        $tasks  = @($tiers.Keys | Sort-Object)
+        $tasks | Should -Not -BeNullOrEmpty
+        foreach ($task in $tasks) {
+            $tier  = $tiers[$task]
+            $model = (Get-EngineSetting -Name Engines)[$engine][$tier]
+            $tier  | Should -BeIn @('routine', 'standard', 'complex') -Because $task
+            $model | Should -Not -BeNullOrEmpty -Because $task
+
+            $null = Invoke-EngineAtSeam @{ Task = $task; Prompt = 'p'; Label = $task }
+
+            Get-FakeCliFlag @(Get-FakeCliCalls)[-1] '--model' | Should -Be $model -Because "$task runs on the $tier tier"
+        }
+        @(Get-FakeCliCalls).Count | Should -Be $tasks.Count
+    }
+
+    It '<Task> is judgement on wide work: the complex tier' -ForEach @(@{ Task = 'Architect' }) {
+        (Get-EngineSetting -Name TaskTiers)[$Task] | Should -Be 'complex'
+    }
+
+    It 'a task with no tier stops the call, naming TaskTiers.<Task>' -ForEach @(@{ Task = 'Deploy' }) {
+        { Invoke-EngineAtSeam @{ Task = $Task; Prompt = 'p'; Label = $Task } } | Should -Throw "*task '$Task' has no tier — fill TaskTiers.$Task*"
+        Get-FakeCliCalls | Should -BeNullOrEmpty
+    }
+
+    It 'a tier the engine has no model for stops the call, naming the engine''s tier' {
+        $engine = Get-EngineSetting -Name Engine
+        $tier   = (Get-EngineSetting -Name TaskTiers)['CommitMessage']
+        Use-ChangedSetting -Name Engines -Change { param($e) $row = $e[$engine].Clone(); $row.Remove($tier); $e[$engine] = $row; $e } -Body {
+            { Invoke-EngineAtSeam @{ Task = 'CommitMessage'; Prompt = 'p'; Label = 'Commit' } } |
+                Should -Throw "*task 'CommitMessage' is tier '$tier', and engine '$engine' has no model for it — fill Engines.$engine.$tier*"
+        }
+        Get-FakeCliCalls | Should -BeNullOrEmpty
+    }
+
+    It 'an engine with no row stops the call, naming its row' {
+        Use-ChangedSetting -Name Engine -Change { 'other' } -Body {
+            { Invoke-EngineAtSeam @{ Task = 'Review'; Prompt = 'p'; Label = 'Review' } } | Should -Throw "*runs on engine 'other', which has no row — fill Engines.other*"
+        }
+        Get-FakeCliCalls | Should -BeNullOrEmpty
+    }
+
+    It 'a missing value stops a run before any stage, naming the key, and changes nothing' {
+        Add-FakeIssue -Number 80 -Title 'Name the decisions' -Body (New-PlannedIssueBody -Number 80) -Labels @('agent:backlog')
+        Use-ChangedSetting -Name TaskTiers -Change { param($t) $t.Remove('EngineCheck'); $t } -Body {
+            { Invoke-Orchestration -IssueNumber 80 -From implement } | Should -Throw '*fill TaskTiers.EngineCheck*'
+        }
+        Get-FakeStateLabel 80 | Should -Be 'agent:backlog'
+        Get-FakeComments 80 | Should -BeNullOrEmpty
+        Get-FakeCliCalls | Should -BeNullOrEmpty
+    }
+}
+
+Describe 'Decision: the engine the Engine setting names' {
+    It 'an Engine with no adapter in engines/ stops the module at import, naming the setting' {
+        $copy = Join-Path ([System.IO.Path]::GetTempPath()) "engine-$([guid]::NewGuid().ToString('N').Substring(0, 8))"
+        try {
+            # The module beside the files it reads at import, as in a repository: the list of
+            # approved documentation sites and the stage schemas under .agents/skills/.
+            $github = Join-Path $copy '.github'
+            $null = New-Item -ItemType Directory -Path $github
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../.github/orchestrator') -Destination $github -Recurse
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../.github/allowed-web-domains.txt') -Destination $github
+            $agents = Join-Path $copy '.agents'
+            $null = New-Item -ItemType Directory -Path $agents
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../../.agents/skills') -Destination $agents -Recurse
+            $module = Join-Path $github 'orchestrator'
+            $config = Join-Path $module 'lib/EngineConfig.ps1'
+            $text = Get-Content -LiteralPath $config -Raw
+            $text | Should -Match "Engine = 'claude'"
+            Set-Content -LiteralPath $config -Value ($text -replace "Engine = 'claude'", "Engine = 'other'") -Encoding utf8NoBOM -NoNewline
+            $manifest = Join-Path $module 'Orchestrator.psd1'
+            $env:ENGINE_TABLE_MODULE = $manifest
+            $out = & pwsh -NoProfile -Command '$env:GITHUB_REPOSITORY = "octo/sandbox"; $env:GITHUB_DEFAULT_BRANCH = "main"; Import-Module $env:ENGINE_TABLE_MODULE -DisableNameChecking' 2>&1 | Out-String
+            $LASTEXITCODE | Should -Not -Be 0
+            $out | Should -Match "The Engine setting 'other' \(lib/EngineConfig\.ps1\) names no engine adapter"
+        } finally {
+            $env:ENGINE_TABLE_MODULE = $null
+            Remove-Item -LiteralPath $copy -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+Describe 'Decision: the implement task' {
+    It 'an estimate <Case> runs <Task>' -ForEach @(
+        @{ Case = 'not set';                         Offset = $null; Task = 'ImplementSmall' }
+        @{ Case = 'one below ImplementLargeFrom';    Offset = -1;    Task = 'ImplementSmall' }
+        @{ Case = 'of ImplementLargeFrom';           Offset = 0;     Task = 'ImplementLarge' }
+    ) {
+        # No estimate in the carrier reads as 0 (Get-IssueEstimate).
+        $estimate = if ($null -ne $Offset) { (Get-OrchestratorSetting -Name ImplementLargeFrom) + $Offset } else { 0 }
+
+        InModuleScope Orchestrator -Parameters @{ Estimate = $estimate } { param($Estimate) Get-ImplementTask -Estimate $Estimate } |
+            Should -Be $Task -Because "the estimate was $estimate"
+    }
+}

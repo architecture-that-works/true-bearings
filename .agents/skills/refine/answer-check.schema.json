@@ -1,0 +1,89 @@
+{
+  "title": "Refine answer-check answer",
+  "description": "The answer check's reading of the owner's reply: for each open question whether the owner answered it, and any new decision the reply raises.",
+  "type": "object",
+  "properties": {
+    "answers": {
+      "type": "array",
+      "description": "One item per open question the reply addresses, by its number.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The number of the open question, as in Q1, Q2 of the prompt."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["answered", "open"],
+            "description": "\"answered\" only when the owner gave a clear decision an engineer can act on; \"open\" when the reply is ambiguous, defers the choice, contradicts itself, leaves a trade-off unsettled, or only points to another issue, comment or document (\"as decided on #122\") without stating the decision."
+          },
+          "decision": {
+            "type": "string",
+            "description": "For an answered question: the owner's decision restated in one or two sentences, the chosen option's full text adjusted by anything the owner added."
+          },
+          "option": {
+            "type": "string",
+            "enum": ["A", "B", "C"],
+            "description": "For an answered question whose decision is one of its offered options unchanged: that option's letter (A is the recommendation). Left out when the owner answered in their own words."
+          },
+          "follow_up": {
+            "type": "string",
+            "description": "For an open question: what is still needed from the owner, offering the concrete options. For a reply that only points elsewhere: a request for the decision itself, written in this issue."
+          }
+        },
+        "required": ["id", "status"],
+        "additionalProperties": false
+      }
+    },
+    "new_questions": {
+      "type": "array",
+      "description": "The new decisions the owner's reply raises. Empty when none.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The new question, in one sentence."
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "The recommended answer, the owner's option A."
+          },
+          "alternatives": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Two genuine alternatives the owner may pick instead, each with its trade-off."
+          }
+        },
+        "required": ["text", "recommendation", "alternatives"],
+        "additionalProperties": false
+      }
+    },
+    "body_changes": {
+      "type": "array",
+      "description": "The lines under the issue's Requirements or Acceptance Criteria heading that an answered question's decision changes. Empty when no decision changes the body. Never a line under Goal or Description, and never a new line.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "integer",
+            "description": "The number of the question marked \"answered\" whose decision changes the line, as in Q1, Q2 of the prompt."
+          },
+          "old": {
+            "type": "string",
+            "description": "One whole line copied exactly from under Requirements or Acceptance Criteria in the issue body, list marker and checkbox included."
+          },
+          "new": {
+            "type": "string",
+            "description": "The full line that replaces it, stating the decision, with the same list marker. Empty to remove the line."
+          }
+        },
+        "required": ["question", "old", "new"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["answers", "new_questions", "body_changes"],
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+# The web sites agents may read — the one list. It holds the official documentation site
+# of every package and component the template uses, plus pypi.org as the only general
+# reference site (least privilege). A component the template adds brings its documentation
+# site here in the same change.
+# Three readers: the AFK agents' web tool (one fetch rule per host), the plan stage, which
+# fails a plan whose Docs read link is on another host, and intake's interactive
+# web search, which passes these hosts as its allowed domains and fetches only from them.
+# One bare host per line; a host matches exactly as written (no wildcards, no
+# subdomains). Blank lines and lines starting with # are ignored. An empty list
+# approves no site; a missing file stops the orchestrator.
+# A new site is one line here. This file is a governance path: a change to it is
+# held at human:approval and approved by the owner's merge (SECURITY.md § Web access).
+# A project gets its copy from the template and owns it from then on: the template-update
+# Command (.github/orchestrator/update.ps1) never takes it.
+
+# Engine
+docs.claude.com
+platform.claude.com
+code.claude.com
+
+# GitHub (its official documentation only; github.com itself is not listed)
+docs.github.com
+cli.github.com
+
+# Python toolchain
+docs.astral.sh
+docs.python.org
+docs.pytest.org
+docs.pydantic.dev
+microsoft.github.io
+pytest-cov.readthedocs.io
+msgpack-python.readthedocs.io
+pip.pypa.io
+hatch.pypa.io
+packaging.python.org
+
+# Template stack
+learn.microsoft.com
+pester.dev
+
+# Container and editor
+docs.docker.com
+containers.dev
+code.visualstudio.com
+
+# General reference (the only one; it also carries pip-audit's documentation)
+pypi.org
