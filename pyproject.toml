@@ -1,6 +1,6 @@
 [project]
-name = "agentic-sdlc"
-description = "Python template for a fully agentic software development life cycle. Your idea's in, merged Pull Requests out. AI Engineering project scaffold."
+name = "true-bearings"
+description = "Grounded solution architecture for AI platforms. Describe your use case and get fitting technologies, their pros and cons, and a drawn design, with a public source for every fact."
 version = "0.1.0"
 requires-python = "==3.14.*"
 dependencies = [

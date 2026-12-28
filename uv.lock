@@ -9,7 +9,7 @@ constraints = [
 ]
 
 [[package]]
-name = "agentic-sdlc"
+name = "true-bearings"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
