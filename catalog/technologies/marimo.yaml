@@ -10,7 +10,7 @@ interfaces: [Python, SQL, web interface]
 licence: Apache-2.0
 hosting: [laptop, on-premises, cloud]
 effort_to_run: low
-pro: No hidden state, stored as Python for Git, and deployable as an app
+pro: Notebooks are plain Python files that Git and coding agents can work with, in an editor with files, variables and a terminal in panels you can rearrange. No hidden state, and deployable as an app
 con: Still below version 1.0. CoreWeave agreed to buy its maker in October 2025
 search_terms: [reactive notebook, python notebook]
 sources:
@@ -26,6 +26,14 @@ sources:
     pro: No hidden state, stored as Python for Git, and deployable as an app
     notebook: A reactive Python notebook
     app: A notebook can be served as a web app
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/editor_features/panels.md
+  accessed: '2026-12-28'
+  shows:
+    pro: Panels for files, variables and a terminal, among others, can be moved, reordered and hidden
+- url: https://github.com/marimo-team/marimo/blob/main/docs/guides/generate_with_ai/marimo_pair.md
+  accessed: '2026-12-28'
+  shows:
+    pro: Coding agents can connect to a running notebook, inspect variables and change cells
 - url: https://github.com/marimo-team/marimo
   accessed: '2026-12-23'
   shows:
