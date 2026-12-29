@@ -10,7 +10,7 @@ interfaces: [Python, web interface]
 licence: BSD-3-Clause
 hosting: [laptop, on-premises, cloud]
 effort_to_run: low
-pro: Can run Spark work on Databricks from your own machine
+pro: Notebooks, text editors and terminals side by side in one interface that extensions can change
 con: Notebooks are stored as JSON, which line-based compare tools do not handle well
 search_terms: [Jupyter, ipynb, notebook]
 sources:
@@ -18,13 +18,10 @@ sources:
   accessed: '2026-12-23'
   shows:
     licence: The licence text is BSD-3-Clause
-- url: https://learn.microsoft.com/azure/databricks/dev-tools/databricks-connect/python/jupyterlab
-  accessed: '2026-12-23'
-  shows:
-    pro: Can run Spark work on Databricks from your own machine
 - url: https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html
-  accessed: '2026-12-23'
+  accessed: '2026-12-28'
   shows:
+    pro: Notebooks, text editors and terminals can be arranged side by side, and extensions can change any part
     purpose: The web-based user interface of Project Jupyter
     notebook: 'Notebook: uses the same notebook format as the classic Jupyter Notebook'
     interfaces: A web interface; code runs in any Jupyter kernel, such as Python or R
