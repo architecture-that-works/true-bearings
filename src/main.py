@@ -7,13 +7,13 @@ from pathlib import Path
 
 from src.catalog.check import check_catalog
 from src.catalog.model import Catalog
-from src.catalog.read import CatalogError, read_catalog, read_file
+from src.catalog.read import CatalogError, read_catalog
 from src.config import settings
 from src.plan.assess import assess
 from src.plan.choose import choose
 from src.plan.order import order
 from src.plan.report import report
-from src.plan.use_case import USE_CASE, check_use_case
+from src.plan.use_case import read_use_case
 
 
 def _read_sound_catalog(folder: Path) -> Catalog:
@@ -24,8 +24,11 @@ def _read_sound_catalog(folder: Path) -> Catalog:
     return catalog
 
 
-def _check(folder: Path) -> str:
+def _check(folder: Path, file: Path | None) -> str:
     catalog = _read_sound_catalog(folder)
+    if file is not None:
+        read_use_case(file, catalog)
+        return f"{file}: no problems"
     return (
         f"{len(catalog.technologies)} technologies, "
         f"{len(catalog.capabilities)} capabilities, "
@@ -35,9 +38,7 @@ def _check(folder: Path) -> str:
 
 def _plan(folder: Path, file: Path) -> str:
     catalog = _read_sound_catalog(folder)
-    use_case = read_file(file, str(file), USE_CASE)
-    if problems := check_use_case(use_case, catalog, str(file)):
-        raise CatalogError(problems)
+    use_case = read_use_case(file, catalog)
     outcome = choose(use_case, catalog)
     ranking = order(outcome.designs)
     assessments = [assess(d, catalog, use_case.runs_on) for d in ranking.designs]
@@ -47,14 +48,17 @@ def _plan(folder: Path, file: Path) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bearings")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check", help="check the catalog and print every problem in it")
+    check = commands.add_parser(
+        "check", help="check the catalog, or a use case, and print every problem in it"
+    )
+    check.add_argument("use_case", type=Path, nargs="?", metavar="use-case file")
     plan = commands.add_parser("plan", help="suggest designs for a use case")
     plan.add_argument("use_case", type=Path, metavar="use-case file")
     args = parser.parse_args(argv)
     planning = args.command == "plan"
-    folder = settings.catalog_dir
+    run = _plan if planning else _check
     try:
-        print(_plan(folder, args.use_case) if planning else _check(folder))
+        print(run(settings.catalog_dir, args.use_case))
     except CatalogError as error:
         # The problems are what `check` is asked for; for `plan` they are an error.
         for problem in error.problems:

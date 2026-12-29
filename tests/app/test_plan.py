@@ -1,14 +1,14 @@
-"""How a use case becomes designs: one table of decisions and one of mistakes, on a made-up catalog."""
+"""How a use case becomes designs, on a made-up catalog, and what `bearings check` says of its file."""
 
 import pytest
 
 from src.catalog.model import Catalog, Pattern, Source, Technology
-from src.catalog.read import CatalogError, read_file
+from src.main import main
 from src.plan.assess import assess
 from src.plan.choose import choose
 from src.plan.order import order
 from src.plan.report import report
-from src.plan.use_case import USE_CASE, UseCase, check_use_case
+from src.plan.use_case import UseCase
 
 
 def technology(id, provides, hosting="laptop", effort="low", **more):
@@ -268,32 +268,55 @@ def test_a_use_case_gives_these_results(ask, expected):
     ]
 
 
-SOUND = "question: Q\nkind: shape\nruns_on: [laptop]\n"
+def test_the_problem_and_the_assumptions_are_shown_and_change_nothing_else():
+    told = {"problem": "Too few nails", "assumptions": ["Ten a day", "One smith"]}
+    without, given = plan({"kind": "smithy"}), plan({"kind": "smithy", **told})
+    shown = (
+        "\nBusiness problem: Too few nails\nAssumptions:\n  - Ten a day\n  - One smith"
+    )
+    assert shown in given["text"]
+    assert {**given, "text": given["text"].replace(shown, "")} == without
+
+
+SOUND = "question: Q\nkind: data-science\nruns_on: [laptop]\n"
+
+
+@pytest.mark.parametrize("more", ["", "problem: P\n", "assumptions: [A, B]\n"])
+def test_a_sound_use_case_has_no_problem(more, tmp_path, capsys):
+    path = tmp_path / "ask.yaml"
+    path.write_text(SOUND + more, encoding="utf-8")
+    assert main(["check", str(path)]) == 0
+    assert capsys.readouterr().out == f"{path}: no problems\n"
+
+
 # The content of the file (None: no file), then the field and a part of the message.
 MISTAKES = {
     "missing file": (None, "file", "cannot be read: No such file"),
     "invalid yaml": ("kind: [", "file", "not valid YAML"),
     "empty file": ("", "file", "valid dictionary"),
-    "missing field": ("question: Q\nkind: shape\n", "runs_on", "required"),
+    "missing field": ("question: Q\nkind: data-science\n", "runs_on", "required"),
     "wrong type": (f"{SOUND}have: anvil\n", "have", "valid tuple"),
+    "problem is a list": (f"{SOUND}problem: [P]\n", "problem", "valid string"),
+    "assumptions is a text": (f"{SOUND}assumptions: A\n", "assumptions", "valid tuple"),
+    "assumption is no text": (
+        *(f"{SOUND}assumptions: [A, 5]\n", "assumptions.1", "valid string"),
+    ),
+    "field twice": (f"{SOUND}kind: ai-agent\n", "kind", "appears twice"),
     "no place": (SOUND.replace("laptop", ""), "runs_on", "at least 1"),
     "unknown field": (f"{SOUND}budget: 5\n", "budget", "not permitted"),
     "unknown place": (SOUND.replace("laptop", "moon"), "runs_on.0", "not 'moon'"),
-    "unknown kind": (SOUND.replace("shape", "saw"), "kind", "the kind 'saw'"),
+    "unknown kind": (SOUND.replace("data-science", "saw"), "kind", "the kind 'saw'"),
     "unknown technology": (f"{SOUND}prefer: [saw]\n", "prefer", "the id 'saw'"),
 }
 
 
 @pytest.mark.parametrize("row", MISTAKES.values(), ids=MISTAKES)
-def test_a_mistake_in_a_use_case_is_named_by_field_and_reason(row, tmp_path):
+def test_a_mistake_in_a_use_case_is_named_by_field_and_reason(row, tmp_path, capsys):
     content, field, reason = row
     path = tmp_path / "ask.yaml"
     if content is not None:
         path.write_text(content, encoding="utf-8")
-    try:
-        problems = check_use_case(read_file(path, "ask", USE_CASE), CATALOG, "ask")
-    except CatalogError as error:
-        problems = error.problems
-    lines = [str(problem) for problem in problems]
-    named = [line for line in lines if line.startswith(f"ask: {field}: ")]
+    assert main(["check", str(path)]) == 1
+    lines = capsys.readouterr().out.splitlines()
+    named = [line for line in lines if line.startswith(f"{path}: {field}: ")]
     assert any(reason in line for line in named), lines
