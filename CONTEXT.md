@@ -18,7 +18,7 @@ Constraints.
 - **Same input, same answer** — the same input always gives the same answer.
 - **No model call in the code** — the application code never calls an AI model. The inherited Claude-first AI constraint covers the engine of the development stages, not the application.
 - **One purpose per module** — a module that needs a second purpose is split.
-- **Size limits** — at most 1,200 lines of our own code at the demo (the first version that answers the data science questions with a drawn document), at most 1,500 at the freeze of version 0.1, and never more lines of tests than of code. Every line of the project's own Python files counts, blank lines and comments included, with source and tests counted separately. Lines the template brought do not count; lines the project adds or rewrites do.
+- **Size limits** — at most 1,350 lines of our own code at the demo (the first version that answers the data science questions with a drawn document), at most 1,600 at the freeze of version 0.1, and never more lines of tests than of code. Every line of the project's own Python files counts, blank lines and comments included, with source and tests counted separately. Lines the template brought do not count; lines the project adds or rewrites do.
 
 ## Glossary
 
