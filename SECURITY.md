@@ -470,9 +470,9 @@ or smoke-testing the image before deploying it to the target of your choice.
    ```bash
    docker run --rm -it \
      --env-file .env \
-     -p 8000:8000 \
-     ghcr.io/<owner>/<repo>:<image_tag>
+     ghcr.io/<owner>/<repo>:<image_tag> \
+     python -m src.main check
    ```
-   Adjust the published port to match whatever the application binds to. `--env-file`
+   This checks the catalog in the image, prints the result and exits. `--env-file`
    wires the same secrets used in local dev — never bake secret values into a `docker
    run` command line, as they leak into shell history and process listings.
