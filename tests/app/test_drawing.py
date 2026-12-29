@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from src.catalog.read import read_catalog, read_file
+from src.catalog.read import read_catalog
 from src.config import settings
 from src.drawing.blocks import Arrow, Block, Drawing, draw
 from src.drawing.likec4 import write_likec4
 from src.drawing.mermaid import write_mermaid
 from src.plan.choose import Design, choose
 from src.plan.order import order
-from src.plan.use_case import USE_CASE
+from src.plan.use_case import read_use_case
 
 CATALOG = read_catalog(settings.catalog_dir)
 EXAMPLES = sorted((Path(__file__).parents[2] / "docs" / "examples").glob("*.yaml"))
@@ -133,7 +133,7 @@ def read_mermaid(text):
 
 def drawings_for(file):
     """The drawings of the designs that are shown for an example question."""
-    use_case = read_file(file, file.name, USE_CASE)
+    use_case = read_use_case(file, CATALOG)
     designs = order(choose(use_case, CATALOG).designs).designs
     return [draw(design, CATALOG) for design in designs]
 
